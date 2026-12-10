@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 08 — Smart Search & Price Comparison (در حال انجام).
+PHASE 09 — Price History & Discount Intelligence (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003
