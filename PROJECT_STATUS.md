@@ -28,7 +28,8 @@
 | Search & Comparison | Done | SearchEngine, ComparisonEngine, Freshness, UrlValidator, models, tests (PHASE 08) |
 | Price Intelligence | Done | PriceStatsCalculator, DiscountAnalyzer, verdicts, tests (PHASE 09) |
 | Monitoring & Alerts | Done | WatchlistItem, AlertEvaluator, AlertDeduplicator, JobManager, tests (PHASE 10) |
-| UI & Product Integration | In progress | 20 screens, theme (Deep Navy/Electric Blue/Teal), nav, loading/empty/error states (PHASE 11) |
+| UI & Product Integration | Done | 20 screens, theme (Deep Navy/Electric Blue/Teal), nav, loading/empty/error states (PHASE 11) |
+| Advanced Intelligence | In progress | DealRadar, SimilarProducts, SmartSearchParser, SellerIntelligence, SmartCart, MarketTrends, PriceForecast, tests (PHASE 12) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
