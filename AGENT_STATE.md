@@ -15,8 +15,9 @@ Foundation / آماده‌سازی زیرساخت مهندسی (بدون کد م
 ### آخرین Checkpoint
 - شناسه: CP-001
 - تاریخ: 2026-12-10
-- شاخه: chore/project-foundation (در حال ایجاد)
-- Commit: (پس از commit پر می‌شود)
+- شاخه: chore/project-foundation
+- Commit: f803c7e (foundation commit)
+- Pull Request: #1 (https://github.com/farshid78/PRICE-INTELLIGENCE/pull/1) — OPEN, not merged
 - خلاصه: همگام‌سازی مخزن با workspace و ایجاد فایل‌های زیرساخت مهندسی.
 
 ### کار انجام‌شده
@@ -29,17 +30,12 @@ Foundation / آماده‌سازی زیرساخت مهندسی (بدون کد م
 - ایجاد فایل‌های زیرساخت: AGENTS.md، AGENT_STATE.md، PROJECT_STATUS.md، WORK_QUEUE.md، ENGINEERING_DECISIONS.md، docs/MASTER_PROMPT.md، docs/engineering/TOOLS_AND_SKILLS.md.
 
 ### کار در حال انجام
-- تکمیل فایل‌های زیرساخت و ثبت Checkpoint.
-- ایجاد شاخه `chore/project-foundation`، commit و push.
-- ایجاد Pull Request به `main`.
+- هیچ (فاز Foundation تکمیل شد؛ PR #1 در انتظار بررسی کاربر).
 
 ### اقدام بعدی
-1. بررسی Diff.
-2. اجرای تست‌های قابل اجرا (در صورت وجود).
-3. ایجاد شاخه `chore/project-foundation`.
-4. Commit تغییرات.
-5. Push شاخه.
-6. ایجاد Pull Request به `main` (بدون merge).
+1. بررسی PR #1 توسط کاربر.
+2. در صورت تأیید، merge به main.
+3. شروع فاز بعدی: تعریف scope و معماری محصول (WQ-007).
 
 ### مسدودکننده‌ها (Blockers)
 - هیچ.
@@ -64,7 +60,7 @@ Foundation / آماده‌سازی زیرساخت مهندسی (بدون کد م
 
 | # | تاریخ | شاخه | Commit | خلاصه |
 |---|---|---|---|---|
-| CP-001 | 2026-12-10 | chore/project-foundation | (pending) | آماده‌سازی زیرساخت مهندسی و حافظه دائمی |
+| CP-001 | 2026-12-10 | chore/project-foundation | f803c7e (+update) | آماده‌سازی زیرساخت مهندسی و حافظه دائمی |
 
 ---
 

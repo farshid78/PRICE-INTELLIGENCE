@@ -15,11 +15,11 @@
 | ID | اولویت | وضعیت | عنوان | یادداشت |
 |---|---|---|---|---|
 | WQ-001 | P0 | Done | همگام‌سازی مخزن با workspace | clone از GitHub |
-| WQ-002 | P0 | In progress | آماده‌سازی زیرساخت مهندسی | فایل‌های حافظه و docs |
-| WQ-003 | P0 | Todo | بررسی Diff و اجرای تست‌ها | قبل از commit |
-| WQ-004 | P0 | Todo | ایجاد شاخه chore/project-foundation | — |
-| WQ-005 | P0 | Todo | Commit و Push تغییرات | — |
-| WQ-006 | P0 | Todo | ایجاد Pull Request به main | بدون merge |
+| WQ-002 | P0 | Done | آماده‌سازی زیرساخت مهندسی | فایل‌های حافظه و docs |
+| WQ-003 | P0 | Done | بررسی Diff و اجرای تست‌ها | بدون تست خودکار در repo |
+| WQ-004 | P0 | Done | ایجاد شاخه chore/project-foundation | — |
+| WQ-005 | P0 | Done | Commit و Push تغییرات | commit f803c7e |
+| WQ-006 | P0 | Done | ایجاد Pull Request به main | PR #1 OPEN |
 | WQ-007 | P1 | Todo | تعریف scope محصول و نیازمندی‌ها | مستندسازی |
 | WQ-008 | P1 | Todo | تصمیم‌گیری درباره stack فنی | Android/HTML/Web؟ |
 | WQ-009 | P1 | Todo | طراحی معماری کلی | docs/architecture |

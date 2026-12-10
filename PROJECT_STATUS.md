@@ -16,12 +16,12 @@
 |---|---|---|
 | Repository baseline | Done | README.md + commit اولیه |
 | Git sync با workspace | Done | مخزن clone و همگام شد |
-| Engineering foundation | In progress | فایل‌های حافظه و زیرساخت |
+| Engineering foundation | Done | فایل‌های حافظه و زیرساخت (PR #1) |
 | Architecture docs | Not started | پوشه آماده، محتوا ندارد |
 | Database design | Not started | پوشه آماده، محتوا ندارد |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
-| Engineering tooling | In progress | TOOLS_AND_SKILLS.md |
+| Engineering tooling | Done | TOOLS_AND_SKILLS.md |
 | CI/CD | Not started | تصمیم‌گیری نشده |
 | Product: UI | Not started | — |
 | Product: Backend/API | Not started | — |
