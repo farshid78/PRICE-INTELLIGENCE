@@ -10,15 +10,15 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 0 — Repository & Environment Audit (تکمیل شد).
+PHASE 01 — Final Architecture & Engineering Decisions (در حال انجام).
 
 ### آخرین Checkpoint
-- شناسه: CP-002
+- شناسه: CP-003
 - تاریخ: 2026-12-10
-- شاخه: main (همگام با origin/main)
-- Commit: e24ed3c (Update MASTER_PROMPT.md)
-- Pull Request: #1 — merged (state=closed, merged=true)
-- خلاصه: PHASE 0 audit کامل شد؛ PR #1 merge شد؛ main به‌روز شد؛ MASTER_PROMPT.md کامل ثبت شد؛ AGENTS.md هماهنگ شد.
+- شاخه: feat/phase-01-architecture
+- Commit: (pending)
+- Pull Request: (pending)
+- خلاصه: PHASE 01 — معماری نهایی و تصمیمات فنی. اسناد ARCHITECTURE، COMPATIBILITY_MATRIX، MODULE_CONTRACTS ایجاد شد؛ ADRهای ED-008..ED-015 ثبت شد.
 
 ### کار انجام‌شده
 - بررسی ساختار فعلی Repository (فقط README.md).
@@ -62,6 +62,7 @@ PHASE 0 — Repository & Environment Audit (تکمیل شد).
 |---|---|---|---|---|
 | CP-001 | 2026-12-10 | chore/project-foundation | f803c7e | آماده‌سازی زیرساخت مهندسی و حافظه دائمی |
 | CP-002 | 2026-12-10 | main | e24ed3c | PHASE 0 audit؛ PR #1 merged؛ main sync؛ MASTER_PROMPT کامل |
+| CP-003 | 2026-12-10 | feat/phase-01-architecture | (pending) | PHASE 01 معماری نهایی؛ ADRها؛ ماتریس سازگاری |
 
 ---
 

@@ -17,7 +17,7 @@
 | Repository baseline | Done | README.md + commit اولیه |
 | Git sync با workspace | Done | مخزن clone و همگام شد |
 | Engineering foundation | Done | فایل‌های حافظه و زیرساخت (PR #1) |
-| Architecture docs | Not started | پوشه آماده، محتوا ندارد |
+| Architecture docs | In progress | ARCHITECTURE.md، COMPATIBILITY_MATRIX.md، MODULE_CONTRACTS.md (PHASE 01) |
 | Database design | Not started | پوشه آماده، محتوا ندارد |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
