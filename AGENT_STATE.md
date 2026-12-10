@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 07 — Product Matching Engine (در حال انجام).
+PHASE 08 — Smart Search & Price Comparison (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003
