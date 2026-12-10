@@ -115,8 +115,6 @@ sqldelight {
     databases {
         create("AppDatabase") {
             packageName.set("com.farshid78.priceintelligence.db")
-            srcDirs("src/commonMain/sqldelight")
-            schemaOutputDirectory.set(file("src/commonMain/sqldelight/databases"))
         }
     }
 }
