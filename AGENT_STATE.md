@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 05 — Store Connector Framework (در حال انجام).
+PHASE 06 — Real Store Integration (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003
