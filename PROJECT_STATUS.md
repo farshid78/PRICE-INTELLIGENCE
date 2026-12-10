@@ -26,7 +26,8 @@
 | Store Integrations | Done | DigikalaConnector (public endpoint), parser regression test, feasibility doc (PHASE 06) |
 | Product Matching | Done | Multi-stage matcher, MatchStatus, MatchDecisionLog, TextSimilarity, tests (PHASE 07) |
 | Search & Comparison | Done | SearchEngine, ComparisonEngine, Freshness, UrlValidator, models, tests (PHASE 08) |
-| Price Intelligence | In progress | PriceStatsCalculator, DiscountAnalyzer, verdicts, tests (PHASE 09) |
+| Price Intelligence | Done | PriceStatsCalculator, DiscountAnalyzer, verdicts, tests (PHASE 09) |
+| Monitoring & Alerts | In progress | WatchlistItem, AlertEvaluator, AlertDeduplicator, JobManager, tests (PHASE 10) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
