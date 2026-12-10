@@ -27,7 +27,8 @@
 | Product Matching | Done | Multi-stage matcher, MatchStatus, MatchDecisionLog, TextSimilarity, tests (PHASE 07) |
 | Search & Comparison | Done | SearchEngine, ComparisonEngine, Freshness, UrlValidator, models, tests (PHASE 08) |
 | Price Intelligence | Done | PriceStatsCalculator, DiscountAnalyzer, verdicts, tests (PHASE 09) |
-| Monitoring & Alerts | In progress | WatchlistItem, AlertEvaluator, AlertDeduplicator, JobManager, tests (PHASE 10) |
+| Monitoring & Alerts | Done | WatchlistItem, AlertEvaluator, AlertDeduplicator, JobManager, tests (PHASE 10) |
+| UI & Product Integration | In progress | 20 screens, theme (Deep Navy/Electric Blue/Teal), nav, loading/empty/error states (PHASE 11) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
