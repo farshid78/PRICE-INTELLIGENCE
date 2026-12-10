@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, "feat/**", "chore/**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android build & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+
+      - name: Run tests and build
+        run: ./gradlew :composeApp:testAndroidHostTest :composeApp:assembleDebug --no-daemon
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-intelligence-debug-apk
+          path: composeApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+          retention-days: 14
+
+  desktop:
+    name: Desktop (Windows) build
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+
+      - name: Run tests
+        run: .\gradlew.bat :composeApp:jvmTest --no-daemon
+
+      - name: Build desktop distribution
+        run: .\gradlew.bat :composeApp:packageDistributionForCurrentOS --no-daemon
+
+      - name: Upload desktop artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-intelligence-desktop
+          path: composeApp/build/compose/binaries/main/exe/**
+          if-no-files-found: ignore
+          retention-days: 14
