@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 04 — Product Catalog & Taxonomy Engine (در حال انجام).
+PHASE 05 — Store Connector Framework (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003

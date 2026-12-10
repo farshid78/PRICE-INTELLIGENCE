@@ -21,7 +21,8 @@
 | KMP foundation (Android + Desktop) | In progress | composeApp module, App shell, theme, navigation, shared PriceCalculator (PHASE 02) |
 | CI/CD | In progress | .github/workflows/ci.yml (Android + Desktop) (PHASE 02) |
 | Database design | Done | SQLDelight schema (15 entities + catalog), repositories, mappers, driver factory, maintenance (PHASE 03) |
-| Catalog & Taxonomy | In progress | Domain entities, Normalizer, CategoryEngine, AttributeEngine, catalog schema (PHASE 04) |
+| Catalog & Taxonomy | Done | Domain entities, Normalizer, CategoryEngine, AttributeEngine, catalog schema (PHASE 04) |
+| Connector Framework | In progress | StoreConnector interface, status, models, errors, FakeConnector, Retry/RateLimiter/CircuitBreaker, tests (PHASE 05) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
