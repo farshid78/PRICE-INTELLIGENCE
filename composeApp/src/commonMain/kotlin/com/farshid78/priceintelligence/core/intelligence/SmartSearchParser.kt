@@ -13,8 +13,13 @@ data class ParsedFilters(
 
 object SmartSearchParser {
 
+    private val persianNumberWords = mapOf(
+        "یک" to 1.0, "دو" to 2.0, "سه" to 3.0, "چهار" to 4.0, "پنج" to 5.0,
+        "شش" to 6.0, "هفت" to 7.0, "هشت" to 8.0, "نه" to 9.0, "ده" to 10.0,
+    )
+
     private val pricePatterns = listOf(
-        Regex("زیر\\s*(\\d+)\\s*(میلیون|هزار)\\s*تومان"),
+        Regex("زیر\\s*(\\d+|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\\s*(میلیون|هزار)\\s*تومان"),
         Regex("زیر\\s*(\\d+(?:\\.\\d+)?)\\s*میلیون"),
     )
 
@@ -28,7 +33,8 @@ object SmartSearchParser {
         for (p in pricePatterns) {
             val m = p.find(input)
             if (m != null) {
-                val num = m.groupValues[1].toDoubleOrNull() ?: 0.0
+                val rawNum = m.groupValues[1]
+                val num = rawNum.toDoubleOrNull() ?: persianNumberWords[rawNum] ?: 0.0
                 val unit = m.groupValues.getOrElse(2) { "" }
                 val multiplier = when (unit) {
                     "میلیون" -> 1_000_000L
