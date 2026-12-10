@@ -1,0 +1,52 @@
+# PROJECT_STATUS.md
+
+## وضعیت کلی پروژه
+
+- نام: PRICE INTELLIGENCE (قیمت‌یاب).
+- فاز فعلی: Foundation / آماده‌سازی زیرساخت مهندسی.
+- کد محصول: هنوز شروع نشده است.
+- شاخه اصلی: `main`.
+- آخرین بررسی: 2026-12-10.
+
+---
+
+## وضعیت ماژول‌ها
+
+| ماژول | وضعیت | توضیح |
+|---|---|---|
+| Repository baseline | Done | README.md + commit اولیه |
+| Git sync با workspace | Done | مخزن clone و همگام شد |
+| Engineering foundation | Done | فایل‌های حافظه و زیرساخت (PR #1) |
+| Architecture docs | Not started | پوشه آماده، محتوا ندارد |
+| Database design | Not started | پوشه آماده، محتوا ندارد |
+| Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
+| Testing strategy | Not started | پوشه آماده، محتوا ندارد |
+| Engineering tooling | Done | TOOLS_AND_SKILLS.md |
+| CI/CD | Not started | تصمیم‌گیری نشده |
+| Product: UI | Not started | — |
+| Product: Backend/API | Not started | — |
+| Product: Data storage | Not started | — |
+| Product: Price matching | Not started | — |
+
+---
+
+## وضعیت‌های مجاز
+
+- `Done`: کامل و قابل استفاده.
+- `In progress`: در حال انجام.
+- `Not started`: شروع نشده.
+- `Blocked`: مسدود (دلیل در ستون توضیح).
+- `Deprecated`: منسوخ.
+
+---
+
+## یادداشت‌ها
+
+- تا زمانی که فاز Foundation کامل نشده، هیچ ماژول محصول شروع نمی‌شود.
+- هر ماژول جدید باید در این جدول اضافه شود.
+- تغییر وضعیت باید با commit و به‌روزرسانی `AGENT_STATE.md` همراه باشد.
+- Skills مرتبط: `gheymat-project-audit` برای ممیزی جامع مخزن.
+
+---
+
+*آخرین به‌روزرسانی: 2026-12-10*
