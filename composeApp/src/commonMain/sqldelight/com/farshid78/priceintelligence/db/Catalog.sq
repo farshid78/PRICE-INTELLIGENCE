@@ -1,0 +1,92 @@
+-- Catalog & Taxonomy (v1)
+
+CREATE TABLE AttributeDefinition (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    key TEXT NOT NULL UNIQUE,
+    displayName TEXT NOT NULL,
+    dataType TEXT NOT NULL DEFAULT 'TEXT',
+    unit TEXT
+);
+
+CREATE TABLE CategoryAttribute (
+    categoryId INTEGER NOT NULL,
+    attributeId INTEGER NOT NULL,
+    isRequired INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (categoryId, attributeId),
+    FOREIGN KEY (categoryId) REFERENCES Category(id) ON DELETE CASCADE,
+    FOREIGN KEY (attributeId) REFERENCES AttributeDefinition(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ProductAttribute (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    attributeId INTEGER NOT NULL,
+    rawValue TEXT NOT NULL,
+    standardValue TEXT,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
+    FOREIGN KEY (attributeId) REFERENCES AttributeDefinition(id) ON DELETE CASCADE,
+    UNIQUE (productId, attributeId)
+);
+
+CREATE TABLE StoreCategoryMapping (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    storeId INTEGER NOT NULL,
+    storeCategoryName TEXT NOT NULL,
+    categoryId INTEGER NOT NULL,
+    FOREIGN KEY (storeId) REFERENCES Store(id) ON DELETE CASCADE,
+    FOREIGN KEY (categoryId) REFERENCES Category(id) ON DELETE CASCADE,
+    UNIQUE (storeId, storeCategoryName)
+);
+
+CREATE TABLE ProductAlternative (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    alternativeProductId INTEGER NOT NULL,
+    relationType TEXT NOT NULL DEFAULT 'SUBSTITUTE',
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
+    FOREIGN KEY (alternativeProductId) REFERENCES Product(id) ON DELETE CASCADE,
+    UNIQUE (productId, alternativeProductId)
+);
+
+-- Queries
+
+selectAttributesForCategory:
+SELECT ad.* FROM AttributeDefinition ad
+JOIN CategoryAttribute ca ON ca.attributeId = ad.id
+WHERE ca.categoryId = ?;
+
+selectProductAttributes:
+SELECT pa.*, ad.key, ad.displayName, ad.unit
+FROM ProductAttribute pa JOIN AttributeDefinition ad ON ad.id = pa.attributeId
+WHERE pa.productId = ?;
+
+insertAttributeDefinition:
+INSERT INTO AttributeDefinition (key, displayName, dataType, unit)
+VALUES (?, ?, ?, ?);
+
+insertCategoryAttribute:
+INSERT OR IGNORE INTO CategoryAttribute (categoryId, attributeId, isRequired)
+VALUES (?, ?, ?);
+
+insertProductAttribute:
+INSERT INTO ProductAttribute (productId, attributeId, rawValue, standardValue)
+VALUES (?, ?, ?, ?);
+
+updateProductAttribute:
+UPDATE ProductAttribute SET rawValue = ?, standardValue = ?
+WHERE productId = ? AND attributeId = ?;
+
+insertStoreCategoryMapping:
+INSERT OR REPLACE INTO StoreCategoryMapping (storeId, storeCategoryName, categoryId)
+VALUES (?, ?, ?);
+
+resolveStoreCategory:
+SELECT categoryId FROM StoreCategoryMapping
+WHERE storeId = ? AND storeCategoryName = ?;
+
+insertProductAlternative:
+INSERT OR IGNORE INTO ProductAlternative (productId, alternativeProductId, relationType)
+VALUES (?, ?, ?);
+
+selectAlternatives:
+SELECT alternativeProductId FROM ProductAlternative WHERE productId = ?;

@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 03 — Local Database & Domain Core (در حال انجام).
+PHASE 04 — Product Catalog & Taxonomy Engine (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003
