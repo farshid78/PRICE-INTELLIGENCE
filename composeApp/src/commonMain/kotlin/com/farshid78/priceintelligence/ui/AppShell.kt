@@ -38,22 +38,11 @@ fun AppShell() {
                 Screen.Dashboard -> DashboardScreen()
                 Screen.Search -> SearchScreen { q -> searchQuery = q; current = Screen.SearchResults }
                 Screen.SearchResults -> SearchResultsScreen(query = searchQuery)
-                Screen.Categories -> CategoriesScreen()
-                Screen.ProductDetails -> ProductDetailsScreen()
-                Screen.StoreComparison -> StoreComparisonScreen()
                 Screen.PriceHistory -> PriceHistoryScreen()
-                Screen.DiscountAnalysis -> DiscountAnalysisScreen()
                 Screen.Watchlist -> WatchlistScreen()
                 Screen.Alerts -> AlertsScreen()
-                Screen.MonitoringCenter -> MonitoringCenterScreen()
-                Screen.ScanJobs -> ScanJobsScreen()
-                Screen.ErrorCenter -> ErrorCenterScreen()
-                Screen.SellerDetails -> SellerDetailsScreen()
-                Screen.MarketIntelligence -> MarketIntelligenceScreen()
-                Screen.SmartCart -> SmartCartScreen()
                 Screen.Settings -> SettingsScreen()
-                Screen.BackupRestore -> BackupRestoreScreen()
-                Screen.About -> AboutScreen()
+                else -> EmptyState("صفحه در دست ساخت")
             }
         }
     }
