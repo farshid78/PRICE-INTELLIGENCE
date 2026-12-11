@@ -5,10 +5,14 @@ import app.cash.sqldelight.db.SqlDriver
 class DatabaseMaintenance(private val driver: SqlDriver) {
     fun integrityCheck(): Boolean {
         return try {
-            val cursor = driver.executeQuery(null, "PRAGMA integrity_check", 0)
-            cursor.next()
-            val result = cursor.getString(0)
-            cursor.close()
+            val result = driver.executeQuery(
+                identifier = null,
+                sql = "PRAGMA integrity_check",
+                parameters = 0,
+                mapper = { cursor ->
+                    if (cursor.next().value) cursor.getString(0) else null
+                },
+            ).value
             result == "ok"
         } catch (e: Exception) {
             false

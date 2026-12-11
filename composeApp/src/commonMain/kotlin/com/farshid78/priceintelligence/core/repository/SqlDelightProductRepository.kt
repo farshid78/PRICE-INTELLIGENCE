@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class SqlDelightProductRepository(private val db: AppDatabaseWrapper) : ProductRepository {
-    private val q = db.database
+    private val q = db.database.priceIntelligenceQueries
 
     override fun observeAll(): Flow<List<Product>> =
         q.selectAllProducts().asFlow().mapToList(Dispatchers.Default).map { rows ->
