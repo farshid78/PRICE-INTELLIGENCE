@@ -30,7 +30,8 @@
 | Monitoring & Alerts | Done | WatchlistItem, AlertEvaluator, AlertDeduplicator, JobManager, tests (PHASE 10) |
 | UI & Product Integration | Done | 20 screens, theme (Deep Navy/Electric Blue/Teal), nav, loading/empty/error states (PHASE 11) |
 | Advanced Intelligence | Done | DealRadar, SimilarProducts, SmartSearchParser, SellerIntelligence, SmartCart, MarketTrends, PriceForecast, tests (PHASE 12) |
-| System Audit & QA | In progress | Audit report, code/security/data quality review (PHASE 13) |
+| System Audit & QA | Done | Audit report, code/security/data quality review (PHASE 13) |
+| Final Release | In progress | CI/release workflows, release notes (PHASE 14) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
