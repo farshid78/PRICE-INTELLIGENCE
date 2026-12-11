@@ -22,7 +22,8 @@
 | CI/CD | In progress | .github/workflows/ci.yml (Android + Desktop) (PHASE 02) |
 | Database design | Done | SQLDelight schema (15 entities + catalog), repositories, mappers, driver factory, maintenance (PHASE 03) |
 | Catalog & Taxonomy | Done | Domain entities, Normalizer, CategoryEngine, AttributeEngine, catalog schema (PHASE 04) |
-| Connector Framework | In progress | StoreConnector interface, status, models, errors, FakeConnector, Retry/RateLimiter/CircuitBreaker, tests (PHASE 05) |
+| Connector Framework | Done | StoreConnector interface, status, models, errors, FakeConnector, Retry/RateLimiter/CircuitBreaker, tests (PHASE 05) |
+| Store Integrations | In progress | DigikalaConnector (public endpoint), parser regression test, feasibility doc (PHASE 06) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |

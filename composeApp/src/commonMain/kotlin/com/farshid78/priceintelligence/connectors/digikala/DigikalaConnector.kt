@@ -1,0 +1,118 @@
+package com.farshid78.priceintelligence.connectors.digikala
+
+import com.farshid78.priceintelligence.core.connectors.*
+import com.farshid78.priceintelligence.core.connectors.ConnectorResult.*
+import io.ktor.client.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import kotlinx.serialization.json.*
+
+class DigikalaConnector(
+    private val httpClient: HttpClient = HttpClient(),
+    override val storeId: String = "digikala",
+) : StoreConnector {
+
+    override val metadata: SourceMetadata = SourceMetadata(
+        storeId = storeId,
+        storeName = "Digikala",
+        connectorVersion = "1.0",
+        baseUrl = "https://api.digikala.com",
+        supportedFeatures = setOf("details", "price", "stock", "seller", "warranty"),
+    )
+
+    override suspend fun initialize(): ConnectorResult<Unit> = Success(Unit)
+
+    override suspend fun healthCheck(): ConnectorResult<ConnectorStatus> = Success(ConnectorStatus.ACTIVE)
+
+    override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> =
+        Failure(ConnectorError.UnknownError("Search not supported via public endpoint; use product id"))
+
+    override suspend fun fetchProductDetails(url: String): ConnectorResult<ProductDetails> {
+        val id = url.substringAfterLast("/").filter { it.isDigit() }
+        if (id.isBlank()) return Failure(ConnectorError.NotFoundError("invalid product url"))
+        return try {
+            val resp = httpClient.get("https://api.digikala.com/v2/product/$id/")
+            val body = resp.bodyAsText()
+            val details = parseResponse(body)
+            if (details != null) Success(details) else Failure(ConnectorError.ParseError("empty response"))
+        } catch (e: Exception) {
+            Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
+        }
+    }
+
+    override suspend fun fetchOffers(url: String): ConnectorResult<List<OfferResult>> {
+        val r = fetchProductDetails(url)
+        return when (r) {
+            is Success -> {
+                val d = r.value
+                val price = d.specs["selling_price"]?.toLongOrNull()
+                if (price != null) Success(listOf(OfferResult(price, "IRR", "marketable", d.specs["seller"], System.currentTimeMillis())))
+                else Failure(ConnectorError.ParseError("no price"))
+            }
+            is Failure -> r
+        }
+    }
+
+    override suspend fun fetchStock(url: String): ConnectorResult<StockResult> {
+        val r = fetchProductDetails(url)
+        return when (r) {
+            is Success -> {
+                val status = r.value.specs["status"] ?: "unknown"
+                Success(StockResult(status == "marketable", null, System.currentTimeMillis()))
+            }
+            is Failure -> r
+        }
+    }
+
+    override fun parseProduct(raw: String): ConnectorResult<ProductDetails> {
+        val d = parseResponse(raw)
+        return if (d != null) Success(d) else Failure(ConnectorError.ParseError("parse failed"))
+    }
+
+    override fun normalizeData(details: ProductDetails): ProductDetails = details
+
+    override fun validateResult(details: ProductDetails): Boolean =
+        details.title.isNotBlank() && details.url.isNotBlank()
+
+    override fun getSourceMetadata(): SourceMetadata = metadata
+
+    fun parseResponse(json: String): ProductDetails? {
+        return try {
+            val root = Json.parseToJsonElement(json).jsonObject
+            val product = root["data"]?.jsonObject?.get("product")?.jsonObject ?: return null
+            val id = product["id"]?.jsonPrimitive?.long ?: return null
+            val title = product["title_fa"]?.jsonPrimitive?.content ?: ""
+            val uri = product["url"]?.jsonObject?.get("uri")?.jsonPrimitive?.content ?: ""
+            val url = "https://www.digikala.com$uri"
+            val brand = product["brand"]?.jsonObject?.get("title_fa")?.jsonPrimitive?.content
+            val status = product["status"]?.jsonPrimitive?.content
+            val images = product["images"]?.jsonObject?.get("main")?.jsonObject
+                ?.get("url")?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList()
+            val seller = product["default_variant"]?.jsonObject?.get("seller")?.jsonObject
+                ?.get("title")?.jsonPrimitive?.content
+            val sellingPrice = product["default_variant"]?.jsonObject?.get("price")?.jsonObject
+                ?.get("selling_price")?.jsonPrimitive?.long
+            val rrpPrice = product["default_variant"]?.jsonObject?.get("price")?.jsonObject
+                ?.get("rrp_price")?.jsonPrimitive?.long
+            val warranty = product["warranty"]?.jsonObject?.get("title_fa")?.jsonPrimitive?.content
+            val specs = mutableMapOf<String, String>()
+            specs["status"] = status ?: ""
+            if (sellingPrice != null) specs["selling_price"] = sellingPrice.toString()
+            if (rrpPrice != null) specs["rrp_price"] = rrpPrice.toString()
+            if (seller != null) specs["seller"] = seller
+            if (warranty != null) specs["warranty"] = warranty
+            ProductDetails(
+                title = title,
+                url = url,
+                brand = brand,
+                model = null,
+                mpn = null,
+                gtin = null,
+                specs = specs,
+                images = images,
+            )
+        } catch (e: Exception) {
+            null
+        }
+    }
+}
