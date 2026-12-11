@@ -39,10 +39,65 @@ class DigikalaConnector(
         Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
     }
 
-    override suspend fun listCategories(): ConnectorResult<List<Category>> =
-        Success(listOf(
-            Category("1", "موبایل"), Category("2", "کالای دیجیتال"), Category("3", "خانه و آشپزخانه"),
-        ))
+    override suspend fun listCategories(): ConnectorResult<List<Category>> {
+        return try {
+            val discovered = discoverCategories()
+            if (discovered.isEmpty()) {
+                Success(listOf(
+                    Category("1", "موبایل"), Category("2", "کالای دیجیتال"), Category("3", "خانه و آشپزخانه"),
+                ))
+            } else {
+                Success(discovered)
+            }
+        } catch (e: Exception) {
+            ErrorLog.record(storeId, e.message ?: "category discovery failed")
+            Success(listOf(
+                Category("1", "موبایل"), Category("2", "کالای دیجیتال"), Category("3", "خانه و آشپزخانه"),
+            ))
+        }
+    }
+
+    suspend fun discoverCategories(): List<Category> {
+        val seeds = listOf("موبایل", "لپ تاپ", "پوشاک", "خانه", "آرایشی", "خودرو", "کتاب", "اسباب بازی", "ورزش", "ابزار", "سوپرمارکت", "دیجیتال")
+        val seenTitles = mutableSetOf<String>()
+        val suggestions = mutableListOf<String>()
+        for (seed in seeds) {
+            try {
+                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/autocomplete?q=$seed") {
+                    header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
+                }
+                val body = resp.bodyAsText()
+                val root = Json.parseToJsonElement(body).jsonObject
+                val items = root["data"]?.jsonObject?.get("auto_complete")?.jsonArray ?: continue
+                for (it in items) {
+                    val o = it.jsonObject
+                    if (o["type"]?.jsonPrimitive?.content != "category") continue
+                    val title = o["category_title"]?.jsonPrimitive?.content ?: continue
+                    if (title in seenTitles) continue
+                    seenTitles.add(title)
+                    suggestions.add(title)
+                }
+            } catch (_: Exception) { }
+        }
+        // resolve numeric id for each unique category title via v2 search
+        val result = mutableListOf<Category>()
+        val seenIds = mutableSetOf<String>()
+        for (title in suggestions) {
+            try {
+                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$title&page=1") {
+                    header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
+                }
+                val body = resp.bodyAsText()
+                val root = Json.parseToJsonElement(body).jsonObject
+                val ids = root["data"]?.jsonObject?.get("query_attributes")?.jsonObject?.get("category_ids")?.jsonArray
+                val id = ids?.firstOrNull()?.jsonPrimitive?.content ?: continue
+                if (id in seenIds) continue
+                seenIds.add(id)
+                result.add(Category(id, title))
+            } catch (_: Exception) { }
+        }
+        return result
+    }
 
     override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> = try {
         val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$query&page=1") {

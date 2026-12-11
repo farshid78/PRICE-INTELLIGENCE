@@ -21,7 +21,7 @@ fun AppShell() {
     Scaffold(
         bottomBar = {
             NavigationBar {
-                listOf(Screen.Dashboard, Screen.Search, Screen.Watchlist, Screen.Alerts, Screen.Settings).forEach { screen ->
+                listOf(Screen.Dashboard, Screen.Search, Screen.Catalog, Screen.Watchlist, Screen.Alerts, Screen.Settings).forEach { screen ->
                     NavigationBarItem(
                         selected = current == screen,
                         onClick = { current = screen },
