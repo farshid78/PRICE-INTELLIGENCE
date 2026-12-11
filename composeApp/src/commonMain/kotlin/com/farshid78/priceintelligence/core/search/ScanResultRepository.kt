@@ -7,7 +7,7 @@ import com.farshid78.priceintelligence.db.ScanItem
 class ScanResultRepository(private val db: AppDatabaseWrapper) {
     fun startRun(query: String): Long {
         db.database.priceIntelligenceQueries.insertScanRun(query, System.currentTimeMillis(), "RUNNING", 0)
-        return db.database.priceIntelligenceQueries.selectLastScanRun().executeAsOne().id
+        return db.database.priceIntelligenceQueries.lastInsertRowId().executeAsOne()
     }
 
     fun addItem(runId: Long, candidate: ValidatedCandidate) {

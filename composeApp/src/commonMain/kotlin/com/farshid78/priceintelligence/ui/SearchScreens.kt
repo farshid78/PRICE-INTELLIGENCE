@@ -124,6 +124,15 @@ class SearchViewModel(
     fun cancel() { job?.cancel() }
 
     fun close() { _scope.cancel() }
+
+    fun loadLast() {
+        val items = service.lastResults()
+        if (items.isEmpty()) return
+        val result = ScanResult(ScanStatus.SUCCESS, emptyList(), items)
+        val comp = service.compare(result, "")
+        _state.value = _state.value.copy(scanResult = result, comparison = comp)
+        scanResult.value = result; comparison.value = comp
+    }
 }
 
 typealias SearchState = SearchViewModel
@@ -170,14 +179,15 @@ fun SearchScreen(onSearch: (String) -> Unit = {}) {
 
 @Composable
 fun SearchResultsScreen(query: String = "") {
-    val service = remember { defaultSearchService() }
+    val db = LocalDatabase.current
+    val service = remember { com.farshid78.priceintelligence.core.search.ScanSearchService(listOf(com.farshid78.priceintelligence.connectors.digikala.DigikalaConnector(), com.farshid78.priceintelligence.connectors.technolife.TechnolifeConnector()), com.farshid78.priceintelligence.core.search.ScanResultRepository(db)) }
     val vm = remember { SearchViewModel(service) }
     val st by vm.state.collectAsState()
     var sortAsc by remember { mutableStateOf(true) }
     var selected by remember { mutableStateOf<com.farshid78.priceintelligence.core.matching.CandidateOffer?>(null) }
     // trigger search on query change
     androidx.compose.runtime.LaunchedEffect(query) {
-        if (query.isNotBlank()) vm.search(query)
+        if (query.isNotBlank()) vm.search(query) else vm.loadLast()
     }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("نتایج: $query", style = MaterialTheme.typography.titleLarge)
