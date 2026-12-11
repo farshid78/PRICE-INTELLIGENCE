@@ -31,7 +31,8 @@ class PriceIntelligenceTest {
     @Test
     fun filterByPeriod() {
         val now = 10_000L
-        val pts = listOf(PricePoint(100, now - 1000), PricePoint(200, now - 100000))
+        val dayMillis = 24L * 60 * 60 * 1000
+        val pts = listOf(PricePoint(100, now - 1000), PricePoint(200, now - 3 * dayMillis))
         val r = PriceStatsCalculator.filterByPeriod(pts, 1, now)
         assertEquals(1, r.size)
     }
