@@ -38,6 +38,7 @@ fun AppShell() {
                 Screen.Dashboard -> DashboardScreen()
                 Screen.Search -> SearchScreen { q -> searchQuery = q; current = Screen.SearchResults }
                 Screen.SearchResults -> SearchResultsScreen(query = searchQuery)
+                Screen.Catalog -> CatalogScreen()
                 Screen.PriceHistory -> PriceHistoryScreen()
                 Screen.Watchlist -> WatchlistScreen()
                 Screen.Alerts -> AlertsScreen()

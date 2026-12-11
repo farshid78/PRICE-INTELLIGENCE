@@ -6,6 +6,7 @@ enum class Screen(val label: String) {
     Search("جستجو"),
     SearchResults("نتایج جستجو"),
     Categories("دسته‌بندی‌ها"),
+    Catalog("اسکن دسته"),
     ProductDetails("جزئیات محصول"),
     StoreComparison("مقایسه فروشگاه‌ها"),
     PriceHistory("تاریخچه قیمت"),
