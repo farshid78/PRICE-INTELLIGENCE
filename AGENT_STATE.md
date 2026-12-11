@@ -10,14 +10,14 @@
 ## وضعیت فعلی
 
 ### فاز
-S11 — تنظیمات و داشبورد (شاخه feature/s11-settings-dashboard). S5 و S7-جزئیات همچنان Blocked.
+S14 — بازسازی واقعی (شاخه feature/s14-reality-rebuild).
 
 ### آخرین Checkpoint
-- شناسه: CP-016
+- شناسه: CP-020
 - تاریخ: 2026-12-11
-- شاخه: feature/s11-settings-dashboard
-- Commit: uncommitted (S11 changes)
-- خلاصه: S11: Settings.kt (SettingsService+SettingsStore+SqlDelightSettingsStore)، DashboardService، SettingsScreen.kt، DashboardScreen.kt، 5 query جدید در PriceIntelligence.sq. ScanManager params (maxPages/concurrency) واقعاً استفاده می‌شود. تست 1 مورد سبز. BUILD_ANDROID_CMD سبز. BUILD_DESKTOP_CMD شکست محیطی (WiX). TEST_CMD: 129 تست desktop + 129 تست android، 0 شکست.
+- شاخه: feature/s14-reality-rebuild
+- Commit: uncommitted (S14.0)
+- خلاصه: S14.0: backup شاخه backup/pre-s14-20261211، PROJECT_STATUS با مقیاس جدید، AGENT_STATE هماهنگ شد.
 
 ### دستورهای Build/Test (از ci.yml)
 - TEST_CMD: `./gradlew :composeApp:allTests --no-daemon`

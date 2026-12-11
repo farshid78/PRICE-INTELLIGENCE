@@ -18,3 +18,7 @@
 - Hot reload نیاز به JetBrains Runtime (JBR) و JDK حداکثر 21 دارد؛ پروژه JDK 17 استفاده می‌کند.
 - Compose Multiplatform: 1.13.0 (libs.versions.toml).
 - Hot reload پلاگین صریح اعمال نشده؛ از پلاگین org.jetbrains.compose (1.13.0) آمده است.
+## هشدار مسیر
+
+- مسیر پروژه مالک: `C:\Users\Farshid\Desktop\PRICE INTELLIGENCE` (با فاصله). نسخه دیگر `StudioProjects\PRICE-INTELLIGENCE` دیده شده؛ فقط یک نسخه را اجرا کن.
+- فاصله در نام پوشه ممکن است برخی اسکریپت‌ها را بشکند؛ از Gradle Wrapper استفاده کن.

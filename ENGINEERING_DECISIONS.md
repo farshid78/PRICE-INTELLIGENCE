@@ -62,7 +62,7 @@
 - زمینه: نیاز به دو خروجی Android و Windows از یک مخزن و منطق مشترک.
 - تصمیم: Kotlin Multiplatform + Compose Multiplatform.
 - دلیل: پشتیبانی Stable برای Android و Desktop (JVM)؛ UI مشترک؛ اکوسیستم بالغ.
-- پیامدها: ماژول‌های commonMain/androidMain/jvmMain؛ Version Catalog.
+- پیامدها: ماژول‌های commonMain/androidMain/desktopMain؛ Version Catalog.
 
 ### ED-009: انتخاب SQLDelight بر Room KMP
 - تاریخ: 2026-12-10
@@ -119,7 +119,7 @@
 ### ED-007: پذیرش نقشه راه ۱۵ فاز و قانون اجرای فازها
 - تاریخ: 2026-12-10
 - زمینه: کاربر نقشه راه ۱۵ فاز (۰ تا ۱۴) و قانون اجرای فازها را ارائه کرد.
-- تصمیم: نقشه راه و قوانین اجرای فازها به‌عنوان قانون پروژه در `AGENTS.md` (بخش ۱۲ و ۱۳) ثبت شد.
+- تصمیم: نقشه راه و قوانین اجرای فازها به‌عنوان قانون پروژه در `AGENTS.md` ثبت شد.
 - دلیل: تضمین اجرای تک‌فازی، قابل بررسی و بدون شروع مجدد؛ حفظ قابلیت Compile در همه فازها.
 - پیامدها: در هر نوبت فقط یک فاز اجرا می‌شود؛ فاز بعدی تا Merge فاز قبلی آغاز نمی‌شود؛ وضعیت ماژول‌ها در PROJECT_STATUS.md و نقطه ادامه در AGENT_STATE.md ثبت می‌شود.
 
@@ -134,11 +134,11 @@
 - دلیل: API رسمی ندارد؛ داده ساختاریافته در __NEXT_DATA__ قابل پارس است.
 - پیامدها: ثبت در defaultSourceService/defaultSearchService؛ اجرای واقعی از JVM به دلیل محدودیت Ktor 8192 بایت شکست خورد.
 
-### ED-017: Logger واقعی (Console)
+### ED-017: Logger واقعی (Console + Logcat)
 - تاریخ: 2026-12-11
 - زمینه: NoOpLogger ثبت گزارش را غیرفعال می‌کرد.
-- تصمیم: افزودن ConsoleLogger (println) در commonMain.
-- دلیل: ساده، بدون وابستگی جدید، روی Android به Logcat می‌رود.
+- تصمیم: افزودن ConsoleLogger (println) در commonMain و LogcatLogger در androidMain.
+- دلیل: ساده، بدون وابستگی جدید.
 - پیامدها: NoOpLogger همچنان موجود است برای تست/خاموش کردن.
 
 ### ED-018: نسخه‌ها (Gradle/Kotlin/AGP)

@@ -9,3 +9,4 @@ local.properties
 *.exe
 *.msi
 .kotlin/
+artifacts/

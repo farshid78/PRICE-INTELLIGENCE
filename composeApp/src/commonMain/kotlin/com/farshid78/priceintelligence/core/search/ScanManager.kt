@@ -170,7 +170,7 @@ class ScanManager(private val connectors: List<StoreConnector>) {
                         source = connector.storeId,
                         sourceId = sr.url,
                     )
-                    val v = Validator.validate(raw)
+                    val v = Validator.validate(raw, emptySet())
                     if (v == ValidationResult.Valid) {
                         items.add(ValidatedCandidate(connector.storeId, title, url, price, currency))
                         valid++

@@ -115,7 +115,7 @@ object Validator {
             priceUnit = result.currency,
             url = result.url,
         )
-        return validate(raw)
+        return validate(raw, emptySet())
     }
 
     fun validate(result: SearchResult, seenKeys: Set<String>): ValidationResult {

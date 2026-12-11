@@ -63,22 +63,22 @@
 | WQ-S2 | P0 | Done | S2 پول (Long/ریال) | PriceCalculator/PriceHistory/DiscountIntelligence به Long/ریال؛ 12 تست جدید؛ grep خالی |
 | WQ-S3 | P0 | Done | S3 نرمال‌سازی و استخراج مشخصات | Normalizer گسترش؛ extractSpecs/extractMobileSpecs؛ 20 تست جدید |
 | WQ-S4 | P0 | Done | S4 اعتبارسنجی و حذف تکراری | Validation.kt؛ 6 دلیل + VALID؛ 11 تست جدید |
-| WQ-S5 | P0 | Todo | S5 تطبیق Exact/Probable/Mismatch | — |
+| WQ-S5 | P0 | Missing | S5 تطبیق Exact/Probable/Mismatch | match_pairs.csv وجود ندارد (مالک) |
 | WQ-S6 | P0 | Done | S6 مقایسه و ارزان‌ترین | PriceComparison.kt؛ 10 تست جدید؛ MatchLevel/StockStatus |
 | WQ-S7 | P0 | Blocked | S7 Digikala: Search تا قیمت + Snapshot | Search واقعی 20 نتیجه; snapshot سبز; details endpoint 403 Blocked (منتظر fixture مالک) |
 | WQ-S8a | P0 | Done | S8a اسکن (ScanManager) | ScanManager.kt؛ Flow پیشرفت؛ 3 تست جدید |
-| WQ-S8b | P0 | Todo | S8b دیتابیس (ذخیره‌سازی) | بعد از تأیید مالک |
+| WQ-S8b | P0 | In progress | S8b دیتابیس (ذخیره‌سازی) | تأیید شده؛ settings/dashboard persist؛ scan results in-memory |
 | WQ-S9 | P0 | Done | S9 UI جست‌وجو و نتایج | SearchScreens.kt؛ SearchViewModel + 3 تست |
 | WQ-S10 | P0 | Done | S10 UI منابع | Source.kt + SourcesScreen.kt؛ 6 تست |
 | WQ-S11 | P0 | Done | S11 تنظیمات و داشبورد | Settings.kt + DashboardService + 2 صفحه؛ 1 تست |
-| WQ-S12 | P1 | Done | S12 منبع دوم (Technolife) | snapshot سبز; ثبت در defaultSourceService; اجرای واقعی شکست (Ktor 8192) |
+| WQ-S12 | P1 | Verified-E2E | S12 منبع دوم (Technolife) | real run سبز (HEALTH=ACTIVE, SEARCH=Success) |
 | WQ-S13 | P1 | Done | S13 آزمون پذیرش MVP و گزارش | docs/testing/ACCEPTANCE_MVP.md; 132+132 تست سبز |
 
 ## کارهای کشف‌شده در S1
 
 | ID | اولویت | وضعیت | عنوان | یادداشت |
 |---|---|---|---|---|
-| WQ-S1-01 | P1 | Todo | PriceCalculator با Double کار می‌کند (قانون پول Long/ریال) | S2 |
+| WQ-S1-01 | P1 | Done | PriceCalculator با Double کار می‌کند (قانون پول Long/ریال) | S2 حل شد |
 | WQ-S1-02 | P2 | Todo | بدون فایل Migration (*.sqm) | S8 |
 | WQ-S1-03 | P2 | Todo | بدون فونت فارسی (.ttf/.otf) در composeApp | S9 (سطح B) |
 | WQ-S1-04 | P2 | Todo | بدون ViewModel؛ همه صفحات در Screens.kt (307 خط) | S9–S11 |
