@@ -6,6 +6,7 @@ import com.farshid78.priceintelligence.core.logging.ErrorLog
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
+import io.ktor.http.encodeURLQueryComponent
 import kotlinx.serialization.json.*
 
 class DigikalaConnector(
@@ -63,7 +64,7 @@ class DigikalaConnector(
         val suggestions = mutableListOf<String>()
         for (seed in seeds) {
             try {
-                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/autocomplete?q=$seed") {
+                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/autocomplete?q=${seed.encodeURLQueryComponent()}") {
                     header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
                 }
                 val body = resp.bodyAsText()
@@ -84,7 +85,7 @@ class DigikalaConnector(
         val seenIds = mutableSetOf<String>()
         for (title in suggestions) {
             try {
-                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$title&page=1") {
+                val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=${title.encodeURLQueryComponent()}&page=1") {
                     header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
                 }
                 val body = resp.bodyAsText()
@@ -100,7 +101,7 @@ class DigikalaConnector(
     }
 
     override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> = try {
-        val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$query&page=1") {
+        val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=${query.encodeURLQueryComponent()}&page=1") {
             header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
         }
         val status = resp.status.value

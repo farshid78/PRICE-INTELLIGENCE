@@ -7,6 +7,7 @@ import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.call.*
 import io.ktor.client.statement.*
+import io.ktor.http.encodeURLQueryComponent
 import kotlinx.serialization.json.*
 
 class TechnolifeConnector(
@@ -44,7 +45,7 @@ class TechnolifeConnector(
     }
 
     override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> = try {
-        val url = "https://www.technolife.com/product/list/search?keywords=${query.replace(" ", "%20")}"
+        val url = "https://www.technolife.com/product/list/search?keywords=${query.encodeURLQueryComponent()}"
         val resp = httpClient.get(url) {
             header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
         }
