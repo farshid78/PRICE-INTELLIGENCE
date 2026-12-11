@@ -50,22 +50,11 @@ object Validator {
 
     private val knownUnits = setOf("IRR", "RIAL", "TOMAN", "TOMN", "T")
 
-    // Stateful seen-keys for single-arg validate() calls.
-    private val globalSeen = mutableSetOf<String>()
-
-    fun reset() {
-        globalSeen.clear()
-    }
-
     fun validate(raw: RawRecord): ValidationResult {
-        return validate(raw, raw.seenKeys, useGlobal = raw.seenKeys.isEmpty())
+        return validate(raw, raw.seenKeys)
     }
 
     fun validate(raw: RawRecord, seenKeys: Set<String>): ValidationResult {
-        return validate(raw, seenKeys, useGlobal = false)
-    }
-
-    private fun validate(raw: RawRecord, seenKeys: Set<String>, useGlobal: Boolean): ValidationResult {
         // 1. EMPTY_TITLE
         if (raw.title.isNullOrBlank()) {
             return ValidationResult.Rejected(ValidationReason.EMPTY_TITLE)
@@ -92,7 +81,7 @@ object Validator {
         }
         // 6. DUPLICATE
         val key = dedupKey(raw)
-        val effectiveSeen = if (useGlobal) globalSeen else seenKeys
+        val effectiveSeen = seenKeys
         if (raw.duplicateOf != null) {
             return ValidationResult.Rejected(ValidationReason.DUPLICATE)
         }
@@ -100,10 +89,6 @@ object Validator {
             return ValidationResult.Rejected(ValidationReason.DUPLICATE)
         }
 
-        // Success: record key in global set when using global mode.
-        if (useGlobal && key != null) {
-            globalSeen.add(key)
-        }
         return ValidationResult.Valid
     }
 
@@ -156,7 +141,6 @@ object Validation {
     fun validate(raw: RawRecord, seenKeys: Set<String>): ValidationResult = Validator.validate(raw, seenKeys)
     fun validate(result: SearchResult): ValidationResult = Validator.validate(result)
     fun validate(result: SearchResult, seenKeys: Set<String>): ValidationResult = Validator.validate(result, seenKeys)
-    fun reset() = Validator.reset()
 }
 
 object ValidationEngine {
@@ -164,5 +148,4 @@ object ValidationEngine {
     fun validate(raw: RawRecord, seenKeys: Set<String>): ValidationResult = Validator.validate(raw, seenKeys)
     fun validate(result: SearchResult): ValidationResult = Validator.validate(result)
     fun validate(result: SearchResult, seenKeys: Set<String>): ValidationResult = Validator.validate(result, seenKeys)
-    fun reset() = Validator.reset()
 }

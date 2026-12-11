@@ -137,3 +137,9 @@ S14 — بازسازی واقعی (شاخه feature/s14-reality-rebuild).
 - خلاصه: S14.0-14.2: backup, PROJECT_STATUS با مقیاس جدید, docs contradictions fix, funnel diagnosis, fix globalSeen bug. E2E_RealSearchTest سبز (50 نتیجه).
 - موانع: UI redesign و S14.3-14.5 باقی ماند.
 - گام بعدی: S14.3 vertical slice (پالایش، صفحه کالا، اسکن، ذخیره).
+
+### Checkpoint CP-021
+- تاریخ: 2026-12-11
+- شاخه: feature/s14-reality-rebuild
+- خلاصه: رفع globalSeen stateful، حذف DigikalaSearchService مرده، skip details برای 403، ProductPage wired، Normalizer ZWNJ، FULL_AUDIT.md، jar+zip در ریشه.
+- تست: allTests 135+135 سبز.

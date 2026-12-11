@@ -10,11 +10,6 @@ import kotlin.test.assertEquals
 
 class ValidationTest {
 
-    @BeforeTest
-    fun reset() {
-        Validator.reset()
-    }
-
     private fun validRaw(seenKeys: Set<String> = emptySet()) = RawRecord(
         title = "Samsung Galaxy A17 128GB 4GB",
         priceMinor = 10000L,
@@ -87,9 +82,10 @@ class ValidationTest {
     }
 
     @Test
-    fun duplicateViaStateful() {
+    fun noStatefulDuplicateAcrossCalls() {
         Validator.validate(validRaw().copy(sourceId = "99"))
         val dup = validRaw().copy(sourceId = "99")
-        assertEquals(ValidationResult.Rejected(ValidationReason.DUPLICATE), Validator.validate(dup))
+        // No implicit global state: caller must pass seenKeys for dedup.
+        assertEquals(ValidationResult.Valid, Validator.validate(dup))
     }
 }

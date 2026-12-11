@@ -3,7 +3,6 @@ package com.farshid78.priceintelligence.ui
 import com.farshid78.priceintelligence.core.database.AppDatabaseWrapper
 import com.farshid78.priceintelligence.core.repository.ProductRepository
 import com.farshid78.priceintelligence.openUrl
-import com.farshid78.priceintelligence.core.search.DigikalaSearchService
 import com.farshid78.priceintelligence.core.search.SearchEngine
 import com.farshid78.priceintelligence.core.search.SearchQuery
 import com.farshid78.priceintelligence.platformName

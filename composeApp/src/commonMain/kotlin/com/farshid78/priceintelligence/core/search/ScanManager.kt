@@ -150,11 +150,12 @@ class ScanManager(private val connectors: List<StoreConnector>) {
                 found = searchList.size
 
                 stage = "details"
+                var detailsBlocked = false
                 for (sr in searchList) {
-                    val details = if (sr.url.isNotBlank()) {
+                    val details = if (sr.url.isNotBlank() && !detailsBlocked) {
                         when (val d = connector.fetchProductDetails(sr.url)) {
                             is Success -> d.value
-                            is Failure -> null
+                            is Failure -> { if (d.error.toString().contains("403")) detailsBlocked = true; null }
                         }
                     } else null
 
