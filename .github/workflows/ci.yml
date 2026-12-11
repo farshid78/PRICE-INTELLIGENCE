@@ -45,7 +45,9 @@ jobs:
           gradle-version: '9.6.0'
 
       - name: Run tests and build
-        run: ./gradlew :composeApp:testAndroidHostTest :composeApp:assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew :composeApp:allTests :composeApp:assembleDebug --no-daemon
 
       - name: Upload APK
         if: success()
@@ -76,7 +78,7 @@ jobs:
           gradle-version: '9.6.0'
 
       - name: Run tests
-        run: .\gradlew.bat :composeApp:jvmTest --no-daemon
+        run: .\gradlew.bat :composeApp:allTests --no-daemon
 
       - name: Build desktop distribution
         run: .\gradlew.bat :composeApp:packageDistributionForCurrentOS --no-daemon
