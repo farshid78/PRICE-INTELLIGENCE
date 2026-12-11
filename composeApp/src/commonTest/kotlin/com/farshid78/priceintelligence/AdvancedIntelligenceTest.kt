@@ -75,7 +75,7 @@ class AdvancedIntelligenceTest {
 
     @Test
     fun priceForecastSufficient() {
-        val pts = (0 until 15).map { PricePoint(100 + it, it.toLong()) }
+        val pts = (0 until 15).map { PricePoint((100 + it).toLong(), it.toLong()) }
         val f = PriceForecast.forecast(pts)
         assertNotNull(f)
         assertTrue(f!!.confidence > 0)

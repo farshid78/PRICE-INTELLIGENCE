@@ -24,7 +24,7 @@ data class OfferSummary(
     val inStock: Boolean,
     val warranty: String?,
     val observedAt: Long,
-    val productUrl: String,
+    val productUrl: String = "",
     val sellerTrustScore: Int = 50,
 ) {
     val finalPriceMinor: Long get() = priceMinor + shippingMinor + feesMinor - discountMinor
