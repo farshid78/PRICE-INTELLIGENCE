@@ -16,5 +16,5 @@ artifacts/
 *.zip
 *.jar
 portable/
-PriceIntelligence/
-PriceIntelligence.exe
+/PriceIntelligence/
+/PriceIntelligence.exe
