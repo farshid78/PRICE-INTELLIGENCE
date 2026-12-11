@@ -57,6 +57,65 @@
 
 ---
 
+### ED-008: انتخاب Kotlin Multiplatform + Compose Multiplatform
+- تاریخ: 2026-12-10
+- زمینه: نیاز به دو خروجی Android و Windows از یک مخزن و منطق مشترک.
+- تصمیم: Kotlin Multiplatform + Compose Multiplatform.
+- دلیل: پشتیبانی Stable برای Android و Desktop (JVM)؛ UI مشترک؛ اکوسیستم بالغ.
+- پیامدها: ماژول‌های commonMain/androidMain/jvmMain؛ Version Catalog.
+
+### ED-009: انتخاب SQLDelight بر Room KMP
+- تاریخ: 2026-12-10
+- زمینه: نیاز به پایگاه داده محلی چندسکویی (Android + JVM Desktop).
+- تصمیم: SQLDelight 2.4.1 (SQL-first، .sq files، compile-time verification).
+- دلیل: کنترل SQL، مهاجرت قابل تست، multiplatform driver، بدون KSP.
+- پیامدها: Driver جداگانه برای هر پلتفرم؛ مهاجرت‌های SQL.
+- جایگزین رد شده: Room KMP 2.8.5 (نیازمند KSP/annotation processing).
+
+### ED-010: انتخاب Ktor Client برای HTTP
+- تاریخ: 2026-12-10
+- زمینه: نیاز به HTTP client چندسکویی.
+- تصمیم: Ktor Client 3.6.2.
+- دلیل: multiplatform، پشتیبانی از kotlinx.serialization، engine قابل تعویض.
+- پیامدها: Engine جداگانه (OkHttp/CIO).
+
+### ED-011: انتخاب Koin برای Dependency Injection
+- تاریخ: 2026-12-10
+- زمینه: نیاز به DI در KMP.
+- تصمیم: Koin 4.2.2 (Stable).
+- دلیل: KMP-native، ساده، بدون code generation.
+- پیامدها: Koin 4.2.2 برای Kotlin 2.3.20 منتشر شده؛ سازگاری با Kotlin 2.4.20 در PHASE 02 بررسی می‌شود (در صورت ناسازگاری: Koin 4.3.0-Beta1 با تأیید ریسک یا DI دستی).
+
+### ED-012: Modular Monolith + Local-First
+- تاریخ: 2026-12-10
+- زمینه: نیاز به معماری قابل توسعه بدون سرور.
+- تصمیم: Modular Monolith + Local-First.
+- دلیل: مرزبندی ماژول‌ها، بدون وابستگی به backend خارجی.
+- پیامدها: تمام داده روی دستگاه؛ GitHub Actions فقط CI/CD.
+
+### ED-013: JDK 17 و Gradle 9.6.0 / AGP 9.3.1
+- تاریخ: 2026-12-10
+- زمینه: سازگاری با Kotlin 2.4.20.
+- تصمیم: JDK 17 (LTS)، Gradle 9.6.0، AGP 9.3.1 (در محدوده تست‌شده Kotlin 2.4.20).
+- دلیل: سازگاری رسمی؛ JDK 17 پشتیبانی کامل AGP.
+- پیامدها: minSdk 24 (WorkManager 2.12.0).
+
+### ED-014: Android minSdk 24
+- تاریخ: 2026-12-10
+- زمینه: WorkManager 2.12.0 نیازمند minSdk 24.
+- تصمیم: minSdk 24.
+- دلیل: استفاده از WorkManager 2.12.0 Stable.
+- پیامدها: دستگاه‌های Android < 7.0 پشتیبانی نمی‌شوند (مستند در سند سازگاری).
+
+### ED-015: Desktop Scheduler (In-Process)
+- تاریخ: 2026-12-10
+- زمینه: نبود WorkManager در Desktop.
+- تصمیم: scheduler مبتنی بر Coroutine در زمان اجرا برنامه.
+- دلیل: سادگی، بدون وابستگی به OS scheduler.
+- پیامدها: پایش فقط هنگام اجرای برنامه یا فعال بودن زمان‌بندی محلی.
+
+---
+
 ### ED-007: پذیرش نقشه راه ۱۵ فاز و قانون اجرای فازها
 - تاریخ: 2026-12-10
 - زمینه: کاربر نقشه راه ۱۵ فاز (۰ تا ۱۴) و قانون اجرای فازها را ارائه کرد.
