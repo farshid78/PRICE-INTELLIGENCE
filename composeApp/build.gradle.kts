@@ -67,7 +67,11 @@ kotlin {
 
 android {
     namespace = "com.farshid78.priceintelligence"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.farshid78.priceintelligence"
