@@ -55,9 +55,9 @@ CREATE TABLE ProductIdentifier (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     productId INTEGER NOT NULL,
     type TEXT NOT NULL,
-    value TEXT NOT NULL,
+    identifierValue TEXT NOT NULL,
     FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
-    UNIQUE (type, value)
+    UNIQUE (type, identifierValue)
 );
 
 CREATE TABLE Listing (

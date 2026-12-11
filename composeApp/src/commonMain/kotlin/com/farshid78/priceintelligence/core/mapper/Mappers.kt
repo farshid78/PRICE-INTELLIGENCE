@@ -69,7 +69,7 @@ fun ProductIdentifierRow.toDomain() = ProductIdentifier(
     id = id,
     productId = productId,
     type = type,
-    value = value,
+    value = identifierValue,
 )
 
 fun ListingRow.toDomain() = Listing(
