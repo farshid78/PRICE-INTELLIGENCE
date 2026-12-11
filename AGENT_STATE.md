@@ -10,7 +10,7 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 02 — Multiplatform Foundation & Build System (در حال انجام).
+PHASE 03 — Local Database & Domain Core (در حال انجام).
 
 ### آخرین Checkpoint
 - شناسه: CP-003

@@ -20,7 +20,7 @@
 | Architecture docs | Done | ARCHITECTURE.md، COMPATIBILITY_MATRIX.md، MODULE_CONTRACTS.md (PHASE 01) |
 | KMP foundation (Android + Desktop) | In progress | composeApp module, App shell, theme, navigation, shared PriceCalculator (PHASE 02) |
 | CI/CD | In progress | .github/workflows/ci.yml (Android + Desktop) (PHASE 02) |
-| Database design | Not started | پوشه آماده، محتوا ندارد |
+| Database design | In progress | SQLDelight schema (15 entities), repositories, mappers, driver factory, maintenance (PHASE 03) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |

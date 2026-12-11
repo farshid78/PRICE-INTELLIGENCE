@@ -1,0 +1,215 @@
+-- Price Intelligence local database schema (v1)
+
+CREATE TABLE Brand (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    createdAt INTEGER NOT NULL
+);
+
+CREATE TABLE Category (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    parentId INTEGER,
+    FOREIGN KEY (parentId) REFERENCES Category(id) ON DELETE SET NULL
+);
+
+CREATE TABLE Store (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    baseUrl TEXT NOT NULL,
+    isActive INTEGER NOT NULL DEFAULT 1,
+    createdAt INTEGER NOT NULL
+);
+
+CREATE TABLE Seller (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    storeId INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    rating REAL,
+    FOREIGN KEY (storeId) REFERENCES Store(id) ON DELETE CASCADE,
+    UNIQUE (storeId, name)
+);
+
+CREATE TABLE Product (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    brandId INTEGER,
+    categoryId INTEGER,
+    canonicalName TEXT NOT NULL,
+    description TEXT,
+    createdAt INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    FOREIGN KEY (brandId) REFERENCES Brand(id) ON DELETE SET NULL,
+    FOREIGN KEY (categoryId) REFERENCES Category(id) ON DELETE SET NULL
+);
+
+CREATE TABLE ProductVariant (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    variantName TEXT NOT NULL,
+    color TEXT,
+    size TEXT,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ProductIdentifier (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    type TEXT NOT NULL,
+    value TEXT NOT NULL,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
+    UNIQUE (type, value)
+);
+
+CREATE TABLE Listing (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    storeId INTEGER NOT NULL,
+    sellerId INTEGER,
+    url TEXT NOT NULL UNIQUE,
+    sku TEXT,
+    isActive INTEGER NOT NULL DEFAULT 1,
+    createdAt INTEGER NOT NULL,
+    updatedAt INTEGER NOT NULL,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
+    FOREIGN KEY (storeId) REFERENCES Store(id) ON DELETE CASCADE,
+    FOREIGN KEY (sellerId) REFERENCES Seller(id) ON DELETE SET NULL
+);
+
+CREATE TABLE Offer (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    listingId INTEGER NOT NULL,
+    price INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'IRR',
+    stockStatus TEXT NOT NULL DEFAULT 'UNKNOWN',
+    observedAt INTEGER NOT NULL,
+    FOREIGN KEY (listingId) REFERENCES Listing(id) ON DELETE CASCADE
+);
+
+CREATE TABLE PriceObservation (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    listingId INTEGER NOT NULL,
+    price INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'IRR',
+    observedAt INTEGER NOT NULL,
+    FOREIGN KEY (listingId) REFERENCES Listing(id) ON DELETE CASCADE
+);
+
+CREATE TABLE StockObservation (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    listingId INTEGER NOT NULL,
+    inStock INTEGER NOT NULL,
+    quantity INTEGER,
+    observedAt INTEGER NOT NULL,
+    FOREIGN KEY (listingId) REFERENCES Listing(id) ON DELETE CASCADE
+);
+
+CREATE TABLE ScanJob (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    status TEXT NOT NULL DEFAULT 'QUEUED',
+    startedAt INTEGER,
+    finishedAt INTEGER,
+    attemptCount INTEGER NOT NULL DEFAULT 0,
+    errorReason TEXT,
+    processedCount INTEGER NOT NULL DEFAULT 0,
+    changedCount INTEGER NOT NULL DEFAULT 0,
+    createdAt INTEGER NOT NULL
+);
+
+CREATE TABLE ScanLog (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    scanJobId INTEGER NOT NULL,
+    listingId INTEGER,
+    level TEXT NOT NULL DEFAULT 'INFO',
+    message TEXT NOT NULL,
+    createdAt INTEGER NOT NULL,
+    FOREIGN KEY (scanJobId) REFERENCES ScanJob(id) ON DELETE CASCADE,
+    FOREIGN KEY (listingId) REFERENCES Listing(id) ON DELETE SET NULL
+);
+
+CREATE TABLE Watchlist (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    createdAt INTEGER NOT NULL,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE,
+    UNIQUE (productId)
+);
+
+CREATE TABLE AlertRule (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    productId INTEGER NOT NULL,
+    ruleType TEXT NOT NULL,
+    threshold INTEGER,
+    isActive INTEGER NOT NULL DEFAULT 1,
+    createdAt INTEGER NOT NULL,
+    FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE
+);
+
+CREATE TABLE AlertEvent (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    alertRuleId INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    triggeredAt INTEGER NOT NULL,
+    isRead INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (alertRuleId) REFERENCES AlertRule(id) ON DELETE CASCADE
+);
+
+-- Basic queries for core operations
+
+selectAllProducts:
+SELECT * FROM Product ORDER BY updatedAt DESC;
+
+selectProductById:
+SELECT * FROM Product WHERE id = ?;
+
+insertProduct:
+INSERT INTO Product (brandId, categoryId, canonicalName, description, createdAt, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?);
+
+updateProduct:
+UPDATE Product SET brandId = ?, categoryId = ?, canonicalName = ?, description = ?, updatedAt = ?
+WHERE id = ?;
+
+deleteProduct:
+DELETE FROM Product WHERE id = ?;
+
+selectAllStores:
+SELECT * FROM Store WHERE isActive = 1;
+
+insertStore:
+INSERT INTO Store (name, baseUrl, isActive, createdAt)
+VALUES (?, ?, ?, ?);
+
+selectAllListingsForProduct:
+SELECT * FROM Listing WHERE productId = ? AND isActive = 1;
+
+insertListing:
+INSERT INTO Listing (productId, storeId, sellerId, url, sku, isActive, createdAt, updatedAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+insertPriceObservation:
+INSERT INTO PriceObservation (listingId, price, currency, observedAt)
+VALUES (?, ?, ?, ?);
+
+selectPriceHistory:
+SELECT * FROM PriceObservation WHERE listingId = ? ORDER BY observedAt DESC;
+
+insertScanJob:
+INSERT INTO ScanJob (status, startedAt, finishedAt, attemptCount, errorReason, processedCount, changedCount, createdAt)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+updateScanJob:
+UPDATE ScanJob SET status = ?, startedAt = ?, finishedAt = ?, attemptCount = ?, errorReason = ?, processedCount = ?, changedCount = ?
+WHERE id = ?;
+
+selectScanJobs:
+SELECT * FROM ScanJob ORDER BY createdAt DESC;
+
+insertAlertEvent:
+INSERT INTO AlertEvent (alertRuleId, message, triggeredAt, isRead)
+VALUES (?, ?, ?, ?);
+
+selectUnreadAlerts:
+SELECT * FROM AlertEvent WHERE isRead = 0 ORDER BY triggeredAt DESC;
+
+markAlertRead:
+UPDATE AlertEvent SET isRead = 1 WHERE id = ?;
