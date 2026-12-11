@@ -36,12 +36,14 @@ data class SourceReport(
     val error: String? = null,
 )
 
+@kotlinx.serialization.Serializable
 data class ValidatedCandidate(
     val sourceId: String,
     val title: String,
     val url: String,
     val priceMinor: Long?,
     val currency: String = "IRR",
+    val thumbnailUrl: String? = null,
 )
 
 data class ScanResult(
@@ -172,7 +174,7 @@ class ScanManager(private val connectors: List<StoreConnector>) {
                     )
                     val v = Validator.validate(raw, emptySet())
                     if (v == ValidationResult.Valid) {
-                        items.add(ValidatedCandidate(connector.storeId, title, url, price, currency))
+                        items.add(ValidatedCandidate(connector.storeId, title, url, price, currency, sr.thumbnailUrl))
                         valid++
                     } else {
                         rejected++

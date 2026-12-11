@@ -252,3 +252,14 @@ private fun formatPrice(v: Long): String {
     }
     return sb.toString()
 }
+@Composable
+fun ProductPage(title: String, source: String, priceMinor: Long, url: String, thumbnailUrl: String? = null) {
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleLarge)
+        Text("فروشگاه: $source", style = MaterialTheme.typography.bodyMedium)
+        Text("قیمت: ${formatPrice(priceMinor)} ریال", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+        if (!url.isBlank()) {
+            Text("لینک: $url", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
