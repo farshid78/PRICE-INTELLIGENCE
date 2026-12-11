@@ -29,7 +29,7 @@ class SqlDelightProductRepository(private val db: AppDatabaseWrapper) : ProductR
             createdAt = product.createdAt,
             updatedAt = product.updatedAt,
         )
-        return product.id
+        return q.lastInsertRowId().executeAsOne()
     }
 
     override suspend fun update(product: Product) {

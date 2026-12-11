@@ -144,6 +144,11 @@ CREATE TABLE AlertRule (
     FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE
 );
 
+CREATE TABLE AppSetting (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE TABLE AlertEvent (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     alertRuleId INTEGER NOT NULL,
@@ -172,6 +177,9 @@ WHERE id = ?;
 deleteProduct:
 DELETE FROM Product WHERE id = ?;
 
+lastInsertRowId:
+SELECT last_insert_rowid();
+
 selectAllStores:
 SELECT * FROM Store WHERE isActive = 1;
 
@@ -185,6 +193,17 @@ SELECT * FROM Listing WHERE productId = ? AND isActive = 1;
 insertListing:
 INSERT INTO Listing (productId, storeId, sellerId, url, sku, isActive, createdAt, updatedAt)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+insertOffer:
+INSERT INTO Offer (listingId, price, currency, stockStatus, observedAt)
+VALUES (?, ?, ?, ?, ?);
+
+insertWatchlist:
+INSERT OR REPLACE INTO Watchlist (productId, createdAt)
+VALUES (?, ?);
+
+selectAllWatchlist:
+SELECT * FROM Watchlist ORDER BY createdAt DESC;
 
 insertPriceObservation:
 INSERT INTO PriceObservation (listingId, price, currency, observedAt)
@@ -204,6 +223,13 @@ WHERE id = ?;
 selectScanJobs:
 SELECT * FROM ScanJob ORDER BY createdAt DESC;
 
+insertAlertRule:
+INSERT INTO AlertRule (productId, ruleType, threshold, isActive, createdAt)
+VALUES (?, ?, ?, ?, ?);
+
+selectAlertRules:
+SELECT * FROM AlertRule ORDER BY createdAt DESC;
+
 insertAlertEvent:
 INSERT INTO AlertEvent (alertRuleId, message, triggeredAt, isRead)
 VALUES (?, ?, ?, ?);
@@ -213,3 +239,9 @@ SELECT * FROM AlertEvent WHERE isRead = 0 ORDER BY triggeredAt DESC;
 
 markAlertRead:
 UPDATE AlertEvent SET isRead = 1 WHERE id = ?;
+
+getSetting:
+SELECT value FROM AppSetting WHERE key = ?;
+
+upsertSetting:
+INSERT OR REPLACE INTO AppSetting (key, value) VALUES (?, ?);

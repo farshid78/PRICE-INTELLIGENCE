@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 @Composable
 fun AppShell() {
     var current by remember { mutableStateOf(Screen.Dashboard) }
+    var searchQuery by remember { mutableStateOf("") }
     Scaffold(
         bottomBar = {
             NavigationBar {
@@ -35,8 +36,8 @@ fun AppShell() {
             when (current) {
                 Screen.Splash -> SplashScreen()
                 Screen.Dashboard -> DashboardScreen()
-                Screen.Search -> SearchScreen { current = Screen.SearchResults }
-                Screen.SearchResults -> SearchResultsScreen()
+                Screen.Search -> SearchScreen { q -> searchQuery = q; current = Screen.SearchResults }
+                Screen.SearchResults -> SearchResultsScreen(query = searchQuery)
                 Screen.Categories -> CategoriesScreen()
                 Screen.ProductDetails -> ProductDetailsScreen()
                 Screen.StoreComparison -> StoreComparisonScreen()

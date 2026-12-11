@@ -24,8 +24,26 @@ class DigikalaConnector(
 
     override suspend fun healthCheck(): ConnectorResult<ConnectorStatus> = Success(ConnectorStatus.ACTIVE)
 
-    override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> =
-        Failure(ConnectorError.UnknownError("Search not supported via public endpoint; use product id"))
+    override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> = try {
+        val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$query&page=1")
+        val body = resp.bodyAsText()
+        val root = Json.parseToJsonElement(body).jsonObject
+        val listing = root["data"]?.jsonObject?.get("widgets")?.jsonArray
+            ?.firstOrNull { it.jsonObject["type"]?.jsonPrimitive?.content == "vertical_product_listing" }
+            ?.jsonObject?.get("data")?.jsonObject?.get("widgets")?.jsonArray
+        val results = listing?.mapNotNull { w ->
+            val p = w.jsonObject["data"]?.jsonObject ?: return@mapNotNull null
+            val id = p["id"]?.jsonPrimitive?.long ?: return@mapNotNull null
+            val title = p["title_fa"]?.jsonPrimitive?.content ?: return@mapNotNull null
+            val uri = p["url"]?.jsonObject?.get("uri")?.jsonPrimitive?.content ?: ""
+            val url = "https://www.digikala.com$uri"
+            val price = p["default_variant"]?.jsonObject?.get("price")?.jsonObject?.get("selling_price")?.jsonPrimitive?.long
+            SearchResult(title = title, url = url, priceMinor = price, currency = "IRR", thumbnailUrl = null)
+        } ?: emptyList()
+        Success(results)
+    } catch (e: Exception) {
+        Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
+    }
 
     override suspend fun fetchProductDetails(url: String): ConnectorResult<ProductDetails> {
         val id = url.substringAfterLast("/").filter { it.isDigit() }

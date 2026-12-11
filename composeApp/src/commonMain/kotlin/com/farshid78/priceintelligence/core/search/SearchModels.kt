@@ -2,6 +2,12 @@ package com.farshid78.priceintelligence.core.search
 
 import com.farshid78.priceintelligence.core.domain.Product
 
+data class StoredSearchResult(
+    val product: Product,
+    val url: String,
+    val priceMinor: Long,
+)
+
 data class SearchQuery(
     val text: String = "",
     val categoryId: Long? = null,
