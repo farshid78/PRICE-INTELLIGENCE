@@ -10,3 +10,4 @@ local.properties
 *.msi
 .kotlin/
 artifacts/
+.allai/

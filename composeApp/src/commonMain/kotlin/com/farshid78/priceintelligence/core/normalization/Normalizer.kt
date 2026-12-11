@@ -48,6 +48,8 @@ object Normalizer {
         var s = input
         s = s.replace('ي', 'ی').replace('ك', 'ک').replace('ة', 'ه')
         s = s.replace("ـ", "") // remove tatweel/kashideh
+        // Normalize ZWNJ (half-space) to a regular space for consistent matching
+        s = s.replace("\u200C", " ")
         s = normalizeDigits(s)
         s = normalizeWhitespace(s)
         return s
