@@ -16,7 +16,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.farshid78.priceintelligence.core.database.AppDatabaseWrapper
 import com.farshid78.priceintelligence.core.repository.ProductRepository
 import com.farshid78.priceintelligence.core.repository.SqlDelightProductRepository
-import com.farshid78.priceintelligence.core.search.defaultSearchService
+import com.farshid78.priceintelligence.core.search.ScanResultRepository
+import com.farshid78.priceintelligence.core.search.ScanSearchService
+import com.farshid78.priceintelligence.connectors.digikala.DigikalaConnector
+import com.farshid78.priceintelligence.connectors.technolife.TechnolifeConnector
 import com.farshid78.priceintelligence.theme.PriceIntelligenceTheme
 import com.farshid78.priceintelligence.ui.AppShell
 import com.farshid78.priceintelligence.ui.LocalDatabase
@@ -28,7 +31,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun App(db: AppDatabaseWrapper) {
     val repository = remember { SqlDelightProductRepository(db) }
-    val searchService = remember { defaultSearchService() }
+    val searchService = remember { ScanSearchService(listOf(DigikalaConnector(), TechnolifeConnector()), ScanResultRepository(db)) }
     var showSplash by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         delay(800)

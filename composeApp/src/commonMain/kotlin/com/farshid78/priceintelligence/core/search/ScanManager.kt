@@ -62,7 +62,7 @@ data class ScanProgress(
     val result: ScanResult? = null,
 )
 
-class ScanManager(private val connectors: List<StoreConnector>) {
+class ScanManager(private val connectors: List<StoreConnector>, private val repository: ScanResultRepository? = null) {
 
     fun scan(query: String, params: ScanParams = ScanParams()): Flow<ScanProgress> = flow {
         val reports = mutableListOf<SourceReport>()
@@ -108,6 +108,11 @@ class ScanManager(private val connectors: List<StoreConnector>) {
         else ScanStatus.FAILURE
 
         val finalResult = ScanResult(overallStatus, reports.toList(), items.toList())
+        repository?.let { repo ->
+            val runId = repo.startRun(query)
+            for (c in items) repo.addItem(runId, c)
+            repo.finishRun(runId, overallStatus.name, items.size)
+        }
         emit(ScanProgress(
             stage = "finished",
             message = "scan finished: $overallStatus",

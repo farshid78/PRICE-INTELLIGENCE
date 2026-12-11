@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 
 interface SearchService {
     val sourceIds: List<String>
+    fun lastResults(): List<ValidatedCandidate> = emptyList()
     suspend fun search(query: String, params: ScanParams = ScanParams()): ScanResult
 
     fun toCandidates(result: ScanResult, query: String): List<CandidateOffer> {
@@ -36,13 +37,16 @@ interface SearchService {
 
 class ScanSearchService(
     private val connectors: List<StoreConnector>,
+    private val repository: ScanResultRepository? = null,
 ) : SearchService {
     override val sourceIds: List<String> = connectors.map { it.storeId }
+
+    override fun lastResults(): List<ValidatedCandidate> = repository?.lastRunItems() ?: emptyList()
 
     override suspend fun search(query: String, params: ScanParams): ScanResult =
         withContext(Dispatchers.Default) {
             var last: ScanProgress? = null
-            ScanManager(connectors).scan(query, params).collect { p -> last = p }
+            ScanManager(connectors, repository).scan(query, params).collect { p -> last = p }
             last?.result ?: ScanResult(ScanStatus.FAILURE, emptyList())
         }
 }
