@@ -10,15 +10,15 @@
 ## وضعیت فعلی
 
 ### فاز
-Foundation / آماده‌سازی زیرساخت مهندسی (بدون کد محصول).
+PHASE 0 — Repository & Environment Audit (تکمیل شد).
 
 ### آخرین Checkpoint
-- شناسه: CP-001
+- شناسه: CP-002
 - تاریخ: 2026-12-10
-- شاخه: chore/project-foundation
-- Commit: f803c7e (foundation commit)
-- Pull Request: #1 (https://github.com/farshid78/PRICE-INTELLIGENCE/pull/1) — OPEN, not merged
-- خلاصه: همگام‌سازی مخزن با workspace و ایجاد فایل‌های زیرساخت مهندسی.
+- شاخه: main (همگام با origin/main)
+- Commit: e24ed3c (Update MASTER_PROMPT.md)
+- Pull Request: #1 — merged (state=closed, merged=true)
+- خلاصه: PHASE 0 audit کامل شد؛ PR #1 merge شد؛ main به‌روز شد؛ MASTER_PROMPT.md کامل ثبت شد؛ AGENTS.md هماهنگ شد.
 
 ### کار انجام‌شده
 - بررسی ساختار فعلی Repository (فقط README.md).
@@ -61,6 +61,7 @@ Foundation / آماده‌سازی زیرساخت مهندسی (بدون کد م
 | # | تاریخ | شاخه | Commit | خلاصه |
 |---|---|---|---|---|
 | CP-001 | 2026-12-10 | chore/project-foundation | f803c7e | آماده‌سازی زیرساخت مهندسی و حافظه دائمی |
+| CP-002 | 2026-12-10 | main | e24ed3c | PHASE 0 audit؛ PR #1 merged؛ main sync؛ MASTER_PROMPT کامل |
 
 ---
 
