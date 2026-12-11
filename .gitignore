@@ -11,3 +11,7 @@ local.properties
 .kotlin/
 artifacts/
 .allai/
+
+# artifacts
+*.zip
+*.jar
