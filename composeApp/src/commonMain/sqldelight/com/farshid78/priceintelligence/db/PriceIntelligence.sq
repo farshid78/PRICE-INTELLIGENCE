@@ -149,6 +149,26 @@ CREATE TABLE AppSetting (
     value TEXT NOT NULL
 );
 
+CREATE TABLE ScanRun (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    query TEXT NOT NULL,
+    startedAt INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'RUNNING',
+    resultCount INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE ScanItem (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    runId INTEGER NOT NULL,
+    sourceId TEXT NOT NULL,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    priceMinor INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'IRR',
+    thumbnailUrl TEXT,
+    FOREIGN KEY (runId) REFERENCES ScanRun(id) ON DELETE CASCADE
+);
+
 CREATE TABLE AlertEvent (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     alertRuleId INTEGER NOT NULL,
@@ -259,3 +279,18 @@ SELECT COUNT(*) FROM (SELECT l.productId FROM Listing l JOIN Offer o ON o.listin
 
 countOperationalStores:
 SELECT COUNT(DISTINCT l.storeId) FROM Listing l JOIN Offer o ON o.listingId = l.id;
+
+insertScanRun:
+INSERT INTO ScanRun (query, startedAt, status, resultCount) VALUES (?, ?, ?, ?);
+
+selectLastScanRun:
+SELECT * FROM ScanRun ORDER BY startedAt DESC LIMIT 1;
+
+selectScanItemsByRun:
+SELECT * FROM ScanItem WHERE runId = ? ORDER BY id ASC;
+
+insertScanItem:
+INSERT INTO ScanItem (runId, sourceId, title, url, priceMinor, currency, thumbnailUrl) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+updateScanRunStatus:
+UPDATE ScanRun SET status = ?, resultCount = ? WHERE id = ?;

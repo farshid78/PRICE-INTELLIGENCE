@@ -173,9 +173,15 @@ fun ScanJobsScreen() {
 
 @Composable
 fun ErrorCenterScreen() {
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    val entries by com.farshid78.priceintelligence.core.logging.ErrorLog.entries.collectAsState()
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("مرکز خطا", style = MaterialTheme.typography.titleLarge)
-        EmptyState("خطایی ثبت نشده")
+        if (entries.isEmpty()) EmptyState("خطایی ثبت نشده")
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(entries) { e ->
+                Text("${e.source}: ${e.message}", style = MaterialTheme.typography.bodySmall)
+            }
+        }
     }
 }
 
