@@ -4,6 +4,7 @@ import com.farshid78.priceintelligence.core.connectors.ConnectorResult.*
 import com.farshid78.priceintelligence.core.connectors.StoreConnector
 import com.farshid78.priceintelligence.core.normalization.RawRecord
 import com.farshid78.priceintelligence.core.normalization.ValidationResult
+import com.farshid78.priceintelligence.core.logging.ErrorLog
 import com.farshid78.priceintelligence.core.normalization.Validator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
@@ -23,6 +24,7 @@ data class ScanParams(
     val requestDelayMs: Long = 0L,
     val concurrency: Int = 1,
     val timeoutMs: Long = 30_000L,
+    val sources: Set<String> = emptySet(),
 )
 
 data class SourceReport(
@@ -65,16 +67,17 @@ data class ScanProgress(
 class ScanManager(private val connectors: List<StoreConnector>, private val repository: ScanResultRepository? = null) {
 
     fun scan(query: String, params: ScanParams = ScanParams()): Flow<ScanProgress> = flow {
+        val activeConnectors = if (params.sources.isEmpty()) connectors else connectors.filter { it.storeId in params.sources }
         val reports = mutableListOf<SourceReport>()
         val items = mutableListOf<ValidatedCandidate>()
-        val total = connectors.size.coerceAtLeast(1)
+        val total = activeConnectors.size.coerceAtLeast(1)
         var cancelled = false
 
         emit(ScanProgress(stage = "started", message = "scan started", percent = 0))
 
         try {
             val concurrency = params.concurrency.coerceAtLeast(1)
-            val batches = connectors.chunked(concurrency)
+            val batches = activeConnectors.chunked(concurrency)
             for ((batchIdx, batch) in batches.withIndex()) {
                 // run batch in parallel
                 val batchReports = coroutineScope {
@@ -93,7 +96,7 @@ class ScanManager(private val connectors: List<StoreConnector>, private val repo
                         sourceReports = reports.toList(),
                     ))
                 }
-                if (params.requestDelayMs > 0 && reports.size < connectors.size) {
+                if (params.requestDelayMs > 0 && reports.size < activeConnectors.size) {
                     delay(params.requestDelayMs)
                 }
             }
@@ -137,7 +140,7 @@ class ScanManager(private val connectors: List<StoreConnector>, private val repo
         return try {
             withTimeout(params.timeoutMs) {
                 when (val hc = connector.healthCheck()) {
-                    is Failure -> throw IllegalStateException(hc.error.message)
+                    is Failure -> { ErrorLog.record(connector.storeId, hc.error.message); throw IllegalStateException(hc.error.message) }
                     is Success -> Unit
                 }
                 stage = "search"
@@ -147,7 +150,7 @@ class ScanManager(private val connectors: List<StoreConnector>, private val repo
                     val searchResult = connector.searchProducts(query)
                     val list = when (searchResult) {
                         is Success -> searchResult.value
-                        is Failure -> throw IllegalStateException(searchResult.error.message)
+                        is Failure -> { ErrorLog.record(connector.storeId, searchResult.error.message); throw IllegalStateException(searchResult.error.message) }
                     }
                     searchList.addAll(list)
                     pagesScanned++
@@ -160,7 +163,7 @@ class ScanManager(private val connectors: List<StoreConnector>, private val repo
                     val details = if (sr.url.isNotBlank() && !detailsBlocked) {
                         when (val d = connector.fetchProductDetails(sr.url)) {
                             is Success -> d.value
-                            is Failure -> { if (d.error.toString().contains("403")) detailsBlocked = true; null }
+                            is Failure -> { if (d.error.toString().contains("403")) detailsBlocked = true; ErrorLog.record(connector.storeId, d.error.message); null }
                         }
                     } else null
 
@@ -190,10 +193,12 @@ class ScanManager(private val connectors: List<StoreConnector>, private val repo
                 SourceReport(connector.storeId, SourceStatus.SUCCESS, pagesScanned, found, valid, rejected, stage, null)
             }
         } catch (e: TimeoutCancellationException) {
+            ErrorLog.record(connector.storeId, "timeout at $stage")
             SourceReport(connector.storeId, SourceStatus.TIMEOUT, pagesScanned, found, valid, rejected, stage, "timeout")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            ErrorLog.record(connector.storeId, e.message ?: "error at $stage")
             SourceReport(connector.storeId, SourceStatus.FAILURE, pagesScanned, found, valid, rejected, stage, e.message)
         }
     }

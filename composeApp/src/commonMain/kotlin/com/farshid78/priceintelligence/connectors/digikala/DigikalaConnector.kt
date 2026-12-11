@@ -2,6 +2,7 @@ package com.farshid78.priceintelligence.connectors.digikala
 
 import com.farshid78.priceintelligence.core.connectors.*
 import com.farshid78.priceintelligence.core.connectors.ConnectorResult.*
+import com.farshid78.priceintelligence.core.logging.ErrorLog
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
@@ -42,6 +43,7 @@ class DigikalaConnector(
         val results = parseSearchResponse(body)
         Success(results)
     } catch (e: Exception) {
+        ErrorLog.record(storeId, e.message ?: "network error")
         Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
     }
 
@@ -62,6 +64,7 @@ class DigikalaConnector(
             val details = parseResponse(body)
             if (details != null) Success(details) else Failure(ConnectorError.ParseError("empty response"))
         } catch (e: Exception) {
+            ErrorLog.record(storeId, e.message ?: "network error")
             Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
         }
     }

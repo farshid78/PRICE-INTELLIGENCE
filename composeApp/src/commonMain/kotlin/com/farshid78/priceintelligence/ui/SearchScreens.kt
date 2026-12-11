@@ -105,7 +105,7 @@ class SearchViewModel(
         loading.value = true; cancelled.value = false; error.value = null; progress.value = emptyList(); scanResult.value = null; comparison.value = null
         job = _scope.launch {
             try {
-                val params = ScanParams()
+                val params = ScanParams(sources = _state.value.selectedSources)
                 val result = service.search(q, params)
                 val comp = service.compare(result, q)
                 _state.value = _state.value.copy(loading = false, scanResult = result, comparison = comp, progress = result.sources)
@@ -200,6 +200,14 @@ fun SearchResultsScreen(query: String = "") {
             CircularProgressIndicator()
             st.progress.forEach { r ->
                 Text("${r.sourceId}: ${r.status} — ${r.found} یافت، ${r.valid} معتبر", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        st.scanResult?.sources?.let { reps ->
+            if (reps.isNotEmpty()) {
+                Text("منابع:", style = MaterialTheme.typography.bodyMedium)
+                reps.forEach { r ->
+                    Text("${r.sourceId}: ${r.status} — ${r.found} یافت، ${r.valid} معتبر", style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
         st.error?.let { ErrorState(it) { vm.search(query) } }

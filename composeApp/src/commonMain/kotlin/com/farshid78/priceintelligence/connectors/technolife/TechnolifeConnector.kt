@@ -2,6 +2,7 @@ package com.farshid78.priceintelligence.connectors.technolife
 
 import com.farshid78.priceintelligence.core.connectors.*
 import com.farshid78.priceintelligence.core.connectors.ConnectorResult.*
+import com.farshid78.priceintelligence.core.logging.ErrorLog
 import io.ktor.client.*
 import io.ktor.client.request.*
 import io.ktor.client.call.*
@@ -30,6 +31,7 @@ class TechnolifeConnector(
         val body = String(resp.body<ByteArray>(), Charsets.UTF_8)
         if (resp.status.value in 200..299) Success(ConnectorStatus.ACTIVE) else Failure(ConnectorError.NetworkError("http ${resp.status.value}"))
     } catch (e: Exception) {
+        ErrorLog.record(storeId, e.message ?: "network error")
         Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
     }
 
@@ -67,6 +69,7 @@ class TechnolifeConnector(
         } ?: emptyList()
         Success(list)
     } catch (e: Exception) {
+        ErrorLog.record(storeId, e.message ?: "network error")
         Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
     }
 
