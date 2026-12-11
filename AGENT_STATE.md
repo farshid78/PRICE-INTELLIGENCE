@@ -13,12 +13,18 @@
 PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 
 ### آخرین Checkpoint
-- شناسه: CP-005
+- شناسه: CP-006
 - تاریخ: 2026-12-11
 - شاخه: main
-- Commit: 8d8cffe (merge PR #16)
+- Commit: 1d3c59f
 - Pull Request: #2..#16 همه merged
-- خلاصه: همه ۱۵ PR فازها به ترتیب در `main` ادغام شد. `main` داخل ریموت ۱۰۷ فایل دارد و شامل کل کد ۱۵ فاز است.
+- خلاصه: همه ۱۵ PR در `main` ادغام شد. GitHub Actions (jobهای Android و Desktop) با موفقیت اجرا شد: build + 65 تست سبز.
+
+### اصلاحات بعد از merge (برای اولین Build سبز)
+- CI: حذف workflow تکراری که با concurrency group یکسان اجرای دیگری را لغو می‌کرد؛ نصب SDK با sdkmanager از ANDROID_HOME؛ چشمی اجرایی `gradlew`.
+- Gradle 9.6.0 و AGP 9.3.1: افزودن `android.builtInKotlin=false` و `android.newDsl=false` در gradle.properties.
+- compileSdk به `release(37) { minorApiLevel = 1 }` تغییر کرد (پیش‌نیاز Compose MP 1.13).
+- کد: Mappers با alias روی کلاس‌های تولیدشده، `priceIntelligenceQueries` در Repository، امضای `executeQuery`/`Schema.create` در SQLDelight 2.4، حذف icon از Manifest، اصلاح دو تست.
 
 ### کار انجام‌شده
 - بررسی ساختار فعلی Repository (فقط README.md).
@@ -33,9 +39,8 @@ PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 - هیچ. همه فازها در `main` ادغام شدند.
 
 ### اقدام بعدی
-1. بررسی نتیجه اجرای CI روی `main` (workflow: CI Build & Test).
-2. تصمیم درباره انتشار رسمی (Tag + GitHub Release).
-3. ادامه کار محصول روی `main`.
+1. تصمیم درباره انتشار رسمی (Tag + GitHub Release).
+2. ادامه کار محصول روی `main`.
 
 ### مسدودکننده‌ها (Blockers)
 - هیچ.
@@ -65,6 +70,7 @@ PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 | CP-003 | 2026-12-10 | feat/phase-01-architecture | d6cdb6f | PHASE 01 معماری نهایی؛ ADRها؛ ماتریس سازگاری |
 | CP-004 | 2026-12-10 | release/phase-14-final-release | c379da9 | PHASE 02..14 اجرا و PRهای #3..#16 ایجاد شد (بدون merge) |
 | CP-005 | 2026-12-11 | main | 8d8cffe | merge PRهای #2..#16 به main؛ کل پروژه روی main قابل مشاهده است |
+| CP-006 | 2026-12-11 | main | 1d3c59f | اولین Build و Test سبز در GitHub Actions (Android + Desktop، 65 تست) |
 
 ---
 

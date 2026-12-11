@@ -7,6 +7,7 @@
 - کد محصول: ۱۵ فاز (00–14) نوشته شد و در `main` است.
 - شاخه اصلی: `main`.
 - آخرین بررسی: 2026-12-11.
+- CI: GitHub Actions روی `main` سبز است (Android build + 65 تست، Desktop build + تست).
 
 ---
 
