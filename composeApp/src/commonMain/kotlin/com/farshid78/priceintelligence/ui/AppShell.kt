@@ -1,7 +1,5 @@
 package com.farshid78.priceintelligence.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -14,16 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-
-enum class Screen(val label: String) {
-    Dashboard("داشبورد"),
-    Catalog("کاتالوگ"),
-    Search("جستجو"),
-    Settings("تنظیمات"),
-}
 
 @Composable
 fun AppShell() {
@@ -31,7 +20,7 @@ fun AppShell() {
     Scaffold(
         bottomBar = {
             NavigationBar {
-                Screen.entries.forEach { screen ->
+                listOf(Screen.Dashboard, Screen.Search, Screen.Watchlist, Screen.Alerts, Screen.Settings).forEach { screen ->
                     NavigationBarItem(
                         selected = current == screen,
                         onClick = { current = screen },
@@ -42,47 +31,29 @@ fun AppShell() {
             }
         },
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(padding)) {
             when (current) {
+                Screen.Splash -> SplashScreen()
                 Screen.Dashboard -> DashboardScreen()
-                Screen.Catalog -> PlaceholderScreen("کاتالوگ")
-                Screen.Search -> PlaceholderScreen("جستجو")
-                Screen.Settings -> PlaceholderScreen("تنظیمات")
+                Screen.Search -> SearchScreen { current = Screen.SearchResults }
+                Screen.SearchResults -> SearchResultsScreen()
+                Screen.Categories -> CategoriesScreen()
+                Screen.ProductDetails -> ProductDetailsScreen()
+                Screen.StoreComparison -> StoreComparisonScreen()
+                Screen.PriceHistory -> PriceHistoryScreen()
+                Screen.DiscountAnalysis -> DiscountAnalysisScreen()
+                Screen.Watchlist -> WatchlistScreen()
+                Screen.Alerts -> AlertsScreen()
+                Screen.MonitoringCenter -> MonitoringCenterScreen()
+                Screen.ScanJobs -> ScanJobsScreen()
+                Screen.ErrorCenter -> ErrorCenterScreen()
+                Screen.SellerDetails -> SellerDetailsScreen()
+                Screen.MarketIntelligence -> MarketIntelligenceScreen()
+                Screen.SmartCart -> SmartCartScreen()
+                Screen.Settings -> SettingsScreen()
+                Screen.BackupRestore -> BackupRestoreScreen()
+                Screen.About -> AboutScreen()
             }
         }
     }
-}
-
-@Composable
-fun DashboardScreen() {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = "Price Intelligence",
-            style = MaterialTheme.typography.titleLarge,
-        )
-        Text(
-            text = "پلتفرم مقایسه قیمت (نسخه پایه)",
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            text = "پلتفرم: ${platformName()}",
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(top = 8.dp),
-        )
-        Text(
-            text = "مسیر داده: ${dataDirectory()}",
-            style = MaterialTheme.typography.labelMedium,
-        )
-    }
-}
-
-@Composable
-fun PlaceholderScreen(label: String) {
-    Text(text = label, style = MaterialTheme.typography.titleLarge)
 }

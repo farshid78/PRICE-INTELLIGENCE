@@ -3,26 +3,31 @@ package com.farshid78.priceintelligence.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 private val LightColors = lightColorScheme(
-    primary = PiPrimary,
+    primary = PiElectricBlue,
     onPrimary = Color.White,
-    primaryContainer = PiPrimaryContainer,
-    secondary = PiSecondary,
-    secondaryContainer = PiSecondaryContainer,
-    background = PiBackground,
-    surface = PiSurface,
+    primaryContainer = PiElectricBlueContainer,
+    secondary = PiTeal,
+    secondaryContainer = PiTealContainer,
+    background = PiBackgroundLight,
+    surface = PiSurfaceLight,
+    onSurface = PiOnSurfaceLight,
     error = PiError,
 )
 
 private val DarkColors = darkColorScheme(
-    primary = PiPrimaryDark,
+    primary = PiTeal,
     onPrimary = Color.Black,
+    primaryContainer = PiNavyLight,
+    secondary = PiElectricBlue,
+    secondaryContainer = PiNavy,
     background = PiBackgroundDark,
     surface = PiSurfaceDark,
+    onSurface = PiOnSurfaceDark,
     error = PiError,
 )
 
