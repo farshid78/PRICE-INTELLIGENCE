@@ -129,3 +129,11 @@ S14 — بازسازی واقعی (شاخه feature/s14-reality-rebuild).
 - commit آخر: 896a8b6
 - تست‌ها: 132+132 سبز
 - تغییرات این دور: Technolife desktop engine → OkHttp، verifyMigrations، LogcatLogger، UA صادقانه، gradle version حذف، migration 1.sqm.
+
+### Checkpoint CP-020
+- تاریخ: 2026-12-11
+- شاخه: feature/s14-reality-rebuild
+- Commit: 4dfa74f
+- خلاصه: S14.0-14.2: backup, PROJECT_STATUS با مقیاس جدید, docs contradictions fix, funnel diagnosis, fix globalSeen bug. E2E_RealSearchTest سبز (50 نتیجه).
+- موانع: UI redesign و S14.3-14.5 باقی ماند.
+- گام بعدی: S14.3 vertical slice (پالایش، صفحه کالا، اسکن، ذخیره).

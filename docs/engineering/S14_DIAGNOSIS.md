@@ -13,3 +13,12 @@
 ## Rejected suspects
 - Normalizer did not delete results (normalizeText preserves title).
 - Network: real search returned 50 items.
+## S14.3 vertical slice
+- Backend search: E2E_RealSearchTest green (50 results).
+- UI SearchScreens uses ScanSearchService → ScanManager; displays progress per source.
+- Filter: selectedSources toggle in SearchScreen.
+- S8b: settings/dashboard persist via SqlDelight; scan results in-memory (ScanManager). Restart persistence for scan results not implemented (needs DB driver in tests).
+
+## E2E tests
+- E2E_RealSearchTest: 50 results, green.
+- allTests: 133+133 green.
