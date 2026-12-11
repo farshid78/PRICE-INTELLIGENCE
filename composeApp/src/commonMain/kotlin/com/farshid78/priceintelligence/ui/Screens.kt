@@ -33,7 +33,7 @@ import androidx.compose.foundation.lazy.items
 
 val LocalProductRepository = compositionLocalOf<ProductRepository> { error("ProductRepository not provided") }
 val LocalDatabase = compositionLocalOf<AppDatabaseWrapper> { error("Database not provided") }
-val LocalSearchService = compositionLocalOf<DigikalaSearchService> { error("SearchService not provided") }
+val LocalSearchService = compositionLocalOf<com.farshid78.priceintelligence.core.search.SearchService> { error("SearchService not provided") }
 
 
 
