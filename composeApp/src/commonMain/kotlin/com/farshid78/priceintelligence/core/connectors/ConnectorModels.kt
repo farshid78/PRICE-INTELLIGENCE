@@ -8,6 +8,12 @@ data class SourceMetadata(
     val supportedFeatures: Set<String> = emptySet(),
 )
 
+data class Category(
+    val id: String,
+    val name: String,
+    val parentId: String? = null,
+)
+
 data class SearchResult(
     val title: String,
     val url: String,

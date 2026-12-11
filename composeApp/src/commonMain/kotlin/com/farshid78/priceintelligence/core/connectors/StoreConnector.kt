@@ -7,6 +7,8 @@ interface StoreConnector {
     suspend fun initialize(): ConnectorResult<Unit>
     suspend fun healthCheck(): ConnectorResult<ConnectorStatus>
     suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>>
+    suspend fun listCategories(): ConnectorResult<List<Category>> = ConnectorResult.Success(emptyList())
+    suspend fun searchByCategory(categoryId: String, page: Int = 1): ConnectorResult<List<SearchResult>> = searchProducts("")
     suspend fun fetchProductDetails(url: String): ConnectorResult<ProductDetails>
     suspend fun fetchOffers(url: String): ConnectorResult<List<OfferResult>>
     suspend fun fetchStock(url: String): ConnectorResult<StockResult>
