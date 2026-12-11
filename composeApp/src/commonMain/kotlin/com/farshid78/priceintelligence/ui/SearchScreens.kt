@@ -172,6 +172,7 @@ fun SearchResultsScreen(query: String = "") {
     val service = remember { defaultSearchService() }
     val vm = remember { SearchViewModel(service) }
     val st by vm.state.collectAsState()
+    var sortAsc by remember { mutableStateOf(true) }
     // trigger search on query change
     androidx.compose.runtime.LaunchedEffect(query) {
         if (query.isNotBlank()) vm.search(query)
@@ -192,8 +193,13 @@ fun SearchResultsScreen(query: String = "") {
             if (comp.cheapestExact != null) {
                 Text("ارزان‌ترین: ${formatPrice(comp.cheapestExact.priceMinor)} ریال — ${comp.cheapestExact.source}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("مرتب‌سازی:", style = MaterialTheme.typography.bodySmall)
+                TextButton(onClick = { sortAsc = true }) { Text(if (sortAsc) "ارزان→گران ✓" else "ارزان→گران") }
+                TextButton(onClick = { sortAsc = false }) { Text(if (!sortAsc) "گران→ارزان ✓" else "گران→ارزان") }
+            }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(comp.exactSorted) { c ->
+                items(if (sortAsc) comp.exactSorted else comp.exactSorted.sortedByDescending { it.priceMinor }) { c ->
                     OfferRow(c, highlight = c === comp.cheapestExact)
                 }
                 item {
