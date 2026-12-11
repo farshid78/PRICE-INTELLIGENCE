@@ -1,5 +1,6 @@
 package com.farshid78.priceintelligence.ui
 
+import androidx.compose.foundation.layout.height
 import com.farshid78.priceintelligence.core.search.SearchService
 import com.farshid78.priceintelligence.core.search.ScanParams
 import com.farshid78.priceintelligence.core.search.ScanResult
@@ -269,7 +270,11 @@ private fun formatPrice(v: Long): String {
 fun ProductPage(title: String, source: String, priceMinor: Long, url: String, thumbnailUrl: String? = null) {
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!thumbnailUrl.isNullOrBlank()) {
-            Text("تصویر: $thumbnailUrl", style = MaterialTheme.typography.bodySmall)
+            RemoteImage(
+                url = thumbnailUrl,
+                contentDescription = title,
+                modifier = Modifier.fillMaxWidth().height(180.dp),
+            )
         }
         Text(title, style = MaterialTheme.typography.titleLarge)
         Text("فروشگاه: $source", style = MaterialTheme.typography.bodyMedium)
