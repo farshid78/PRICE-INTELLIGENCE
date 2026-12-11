@@ -3,10 +3,10 @@
 ## وضعیت کلی پروژه
 
 - نام: PRICE INTELLIGENCE (قیمت‌یاب).
-- فاز فعلی: Foundation / آماده‌سازی زیرساخت مهندسی.
-- کد محصول: هنوز شروع نشده است.
+- فاز فعلی: PHASE 14 — انتشار نهایی (کد در `main` ادغام شد).
+- کد محصول: ۱۵ فاز (00–14) نوشته شد و در `main` است.
 - شاخه اصلی: `main`.
-- آخرین بررسی: 2026-12-10.
+- آخرین بررسی: 2026-12-11.
 
 ---
 
@@ -18,8 +18,8 @@
 | Git sync با workspace | Done | مخزن clone و همگام شد |
 | Engineering foundation | Done | فایل‌های حافظه و زیرساخت (PR #1) |
 | Architecture docs | Done | ARCHITECTURE.md، COMPATIBILITY_MATRIX.md، MODULE_CONTRACTS.md (PHASE 01) |
-| KMP foundation (Android + Desktop) | In progress | composeApp module, App shell, theme, navigation, shared PriceCalculator (PHASE 02) |
-| CI/CD | In progress | .github/workflows/ci.yml (Android + Desktop) (PHASE 02) |
+| KMP foundation (Android + Desktop) | Done | composeApp module, App shell, theme, navigation, shared PriceCalculator (PHASE 02) |
+| CI/CD | Done | ci.yml، ci-build-test.yml، release-build.yml |
 | Database design | Done | SQLDelight schema (15 entities + catalog), repositories, mappers, driver factory, maintenance (PHASE 03) |
 | Catalog & Taxonomy | Done | Domain entities, Normalizer, CategoryEngine, AttributeEngine, catalog schema (PHASE 04) |
 | Connector Framework | Done | StoreConnector interface, status, models, errors, FakeConnector, Retry/RateLimiter/CircuitBreaker, tests (PHASE 05) |
@@ -31,15 +31,14 @@
 | UI & Product Integration | Done | 20 screens, theme (Deep Navy/Electric Blue/Teal), nav, loading/empty/error states (PHASE 11) |
 | Advanced Intelligence | Done | DealRadar, SimilarProducts, SmartSearchParser, SellerIntelligence, SmartCart, MarketTrends, PriceForecast, tests (PHASE 12) |
 | System Audit & QA | Done | Audit report, code/security/data quality review (PHASE 13) |
-| Final Release | In progress | CI/release workflows, release notes (PHASE 14) |
-| Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
-| Testing strategy | Not started | پوشه آماده، محتوا ندارد |
+| Final Release | Done | CI/release workflows، release notes (PHASE 14). PR #16 merged. |
+| Connectors (منابع قیمت) | Done | Digikala (endpoint عمومی) + FakeConnector |
+| Testing strategy | Done | تست‌های unit در commonTest برای همه ماژول‌ها |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
-| CI/CD | Not started | تصمیم‌گیری نشده |
-| Product: UI | Not started | — |
-| Product: Backend/API | Not started | — |
-| Product: Data storage | Not started | — |
-| Product: Price matching | Not started | — |
+| Product: UI | Done | 20 صفحه Compose (PHASE 11) |
+| Product: Backend/API | Done | Connector framework + Digikala (PHASE 05–06) |
+| Product: Data storage | Done | SQLDelight schema (PHASE 03) |
+| Product: Price matching | Done | ProductMatcher + PriceIntelligence (PHASE 07–09) |
 
 ---
 
