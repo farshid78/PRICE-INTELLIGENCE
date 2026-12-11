@@ -134,6 +134,8 @@ compose.desktop {
             description = "Price Intelligence - Local-first price comparison"
             vendor = "Farshid"
 
+            modules("java.sql")
+
             windows {
                 dirChooser = true
                 perUserInstall = true
