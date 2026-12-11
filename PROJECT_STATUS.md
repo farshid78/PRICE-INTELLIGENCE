@@ -24,7 +24,8 @@
 | Catalog & Taxonomy | Done | Domain entities, Normalizer, CategoryEngine, AttributeEngine, catalog schema (PHASE 04) |
 | Connector Framework | Done | StoreConnector interface, status, models, errors, FakeConnector, Retry/RateLimiter/CircuitBreaker, tests (PHASE 05) |
 | Store Integrations | Done | DigikalaConnector (public endpoint), parser regression test, feasibility doc (PHASE 06) |
-| Product Matching | In progress | Multi-stage matcher, MatchStatus, MatchDecisionLog, TextSimilarity, tests (PHASE 07) |
+| Product Matching | Done | Multi-stage matcher, MatchStatus, MatchDecisionLog, TextSimilarity, tests (PHASE 07) |
+| Search & Comparison | In progress | SearchEngine, ComparisonEngine, Freshness, UrlValidator, models, tests (PHASE 08) |
 | Connectors (منابع قیمت) | Not started | پوشه آماده، محتوا ندارد |
 | Testing strategy | Not started | پوشه آماده، محتوا ندارد |
 | Engineering tooling | Done | TOOLS_AND_SKILLS.md |
