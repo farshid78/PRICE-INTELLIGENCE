@@ -77,8 +77,8 @@ android {
         applicationId = "com.farshid78.priceintelligence"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -130,7 +130,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             packageName = "PriceIntelligence"
-            packageVersion = "0.1.0"
+            packageVersion = "0.1.1"
             description = "Price Intelligence - Local-first price comparison"
             vendor = "Farshid"
 

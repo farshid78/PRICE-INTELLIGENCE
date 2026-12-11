@@ -10,7 +10,9 @@ actual class DatabaseDriverFactory {
     actual fun createDriver(): SqlDriver {
         val dbFile = File(dataDirectory(), "price_intelligence.db")
         val driver = JdbcSqliteDriver("jdbc:sqlite:${dbFile.absolutePath}")
-        AppDatabase.Schema.create(driver).value
+        if (!dbFile.exists() || dbFile.length() == 0L) {
+            AppDatabase.Schema.create(driver).value
+        }
         return driver
     }
 }
