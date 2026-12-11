@@ -173,12 +173,18 @@ fun SearchResultsScreen(query: String = "") {
     val vm = remember { SearchViewModel(service) }
     val st by vm.state.collectAsState()
     var sortAsc by remember { mutableStateOf(true) }
+    var selected by remember { mutableStateOf<com.farshid78.priceintelligence.core.matching.CandidateOffer?>(null) }
     // trigger search on query change
     androidx.compose.runtime.LaunchedEffect(query) {
         if (query.isNotBlank()) vm.search(query)
     }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("نتایج: $query", style = MaterialTheme.typography.titleLarge)
+        selected?.let { c ->
+            ProductPage(title = c.title, source = c.source, priceMinor = c.priceMinor, url = c.id ?: "", thumbnailUrl = null)
+            TextButton(onClick = { selected = null }) { Text("بازگشت به نتایج") }
+            return@Column
+        }
         if (st.loading) {
             CircularProgressIndicator()
             st.progress.forEach { r ->
@@ -200,20 +206,20 @@ fun SearchResultsScreen(query: String = "") {
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(if (sortAsc) comp.exactSorted else comp.exactSorted.sortedByDescending { it.priceMinor }) { c ->
-                    OfferRow(c, highlight = c === comp.cheapestExact)
+                    OfferRow(c, highlight = c === comp.cheapestExact, onSelect = { selected = c })
                 }
                 item {
                     Text("تطبیق احتمالی", style = MaterialTheme.typography.titleMedium)
                 }
                 items(comp.probable) { c ->
-                    OfferRow(c, highlight = false)
+                    OfferRow(c, highlight = false, onSelect = { selected = c })
                 }
                 if (comp.unknowns.isNotEmpty()) {
                     item {
                         Text("نامشخص", style = MaterialTheme.typography.titleMedium)
                     }
                     items(comp.unknowns) { (c, reason) ->
-                        OfferRow(c, highlight = false, extra = reason)
+                        OfferRow(c, highlight = false, extra = reason, onSelect = { selected = c })
                     }
                 }
             }
@@ -225,7 +231,7 @@ fun SearchResultsScreen(query: String = "") {
 }
 
 @Composable
-private fun OfferRow(c: CandidateOffer, highlight: Boolean, extra: String? = null) {
+private fun OfferRow(c: CandidateOffer, highlight: Boolean, extra: String? = null, onSelect: () -> Unit = {}) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -237,6 +243,7 @@ private fun OfferRow(c: CandidateOffer, highlight: Boolean, extra: String? = nul
         Text("ارسال: ${if (c.shippingMinor == null) "نامشخص" else formatPrice(c.shippingMinor) + " ریال"}", style = MaterialTheme.typography.bodySmall)
         if (extra != null) Text("دلیل: $extra", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         TextButton(onClick = { c.id?.let { if (it.isNotBlank()) openUrl(it) } }) { Text("باز کردن لینک") }
+        TextButton(onClick = onSelect) { Text("جزئیات") }
     }
 }
 
