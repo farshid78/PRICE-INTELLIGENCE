@@ -10,15 +10,20 @@
 ## وضعیت فعلی
 
 ### فاز
-PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
+S11 — تنظیمات و داشبورد (شاخه feature/s11-settings-dashboard). S5 و S7-جزئیات همچنان Blocked.
 
 ### آخرین Checkpoint
-- شناسه: CP-006
+- شناسه: CP-016
 - تاریخ: 2026-12-11
-- شاخه: main
-- Commit: 1d3c59f
-- Pull Request: #2..#16 همه merged
-- خلاصه: همه ۱۵ PR در `main` ادغام شد. GitHub Actions (jobهای Android و Desktop) با موفقیت اجرا شد: build + 65 تست سبز.
+- شاخه: feature/s11-settings-dashboard
+- Commit: uncommitted (S11 changes)
+- خلاصه: S11: Settings.kt (SettingsService+SettingsStore+SqlDelightSettingsStore)، DashboardService، SettingsScreen.kt، DashboardScreen.kt، 5 query جدید در PriceIntelligence.sq. ScanManager params (maxPages/concurrency) واقعاً استفاده می‌شود. تست 1 مورد سبز. BUILD_ANDROID_CMD سبز. BUILD_DESKTOP_CMD شکست محیطی (WiX). TEST_CMD: 129 تست desktop + 129 تست android، 0 شکست.
+
+### دستورهای Build/Test (از ci.yml)
+- TEST_CMD: `./gradlew :composeApp:allTests --no-daemon`
+- BUILD_DESKTOP_CMD: `.\gradlew.bat :composeApp:packageDistributionForCurrentOS --no-daemon`
+- BUILD_ANDROID_CMD: `./gradlew :composeApp:assembleDebug --no-daemon`
+- (CI Android: `./gradlew :composeApp:allTests :composeApp:assembleDebug --no-daemon`)
 
 ### اصلاحات بعد از merge (برای اولین Build سبز)
 - CI: حذف workflow تکراری که با concurrency group یکسان اجرای دیگری را لغو می‌کرد؛ نصب SDK با sdkmanager از ANDROID_HOME؛ چشمی اجرایی `gradlew`.
@@ -39,8 +44,10 @@ PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 - هیچ. همه فازها در `main` ادغام شدند.
 
 ### اقدام بعدی
-1. تصمیم درباره انتشار رسمی (Tag + GitHub Release).
-2. ادامه کار محصول روی `main`.
+1. بازبینی S8a توسط مالک.
+2. S8b (دیتابیس) فقط پس از تأیید مالک.
+3. قرار دادن match_pairs.csv توسط مالک برای S5 (Blocked).
+4. قرار دادن پاسخ‌های واقعی جزئیات در fixtures/ توسط مالک (Blocked).
 
 ### مسدودکننده‌ها (Blockers)
 - هیچ.
@@ -71,6 +78,18 @@ PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 | CP-004 | 2026-12-10 | release/phase-14-final-release | c379da9 | PHASE 02..14 اجرا و PRهای #3..#16 ایجاد شد (بدون merge) |
 | CP-005 | 2026-12-11 | main | 8d8cffe | merge PRهای #2..#16 به main؛ کل پروژه روی main قابل مشاهده است |
 | CP-006 | 2026-12-11 | main | 1d3c59f | اولین Build و Test سبز در GitHub Actions (Android + Desktop، 65 تست) |
+| CP-007 | 2026-12-11 | docs/s1-audit | 896a8b6 | S1 ممیزی فقط‌خواندنی: 130 تست سبز، Digikala Search واقعی موفق، JDK 17 نصب |
+| CP-008 | 2026-12-11 | feature/s2-money | uncommitted | S2 پول: money path Long/ریال؛ 73+73 تست سبز; grep Double/Float خالی |
+| CP-009 | 2026-12-11 | feature/s3-normalization | uncommitted | S3 نرمال‌سازی: Normalizer گسترش؛ 93+93 تست سبز |
+| CP-010 | 2026-12-11 | feature/s4-validation | uncommitted | S4 اعتبارسنجی: Validation؛ 104+104 تست سبز |
+| CP-011 | 2026-12-11 | feature/s6-compare | uncommitted | S6 مقایسه: PriceComparator؛ 114+114 تست سبز |
+| CP-012 | 2026-12-11 | feature/s7-digikala | uncommitted | S7 Digikala: Search واقعی 20 نتیجه; snapshot سبز; details 403 Blocked |
+| CP-013 | 2026-12-11 | feature/s8-scan | uncommitted | S8a ScanManager; 119+119 تست سبز; BUILD_DESKTOP WiX Blocked |
+| CP-014 | 2026-12-11 | feature/s9-ui-search | uncommitted | S9 UI; 122+122 تست سبز; BUILD_DESKTOP WiX Blocked |
+| CP-015 | 2026-12-11 | feature/s10-ui-sources | uncommitted | S10 UI; 128+128 تست سبز; BUILD_DESKTOP WiX Blocked |
+| CP-016 | 2026-12-11 | feature/s11-settings-dashboard | uncommitted | S11; 129+129 تست سبز; BUILD_DESKTOP WiX Blocked |
+| CP-017 | 2026-12-11 | feature/s12-source2 | uncommitted | S12 Technolife: snapshot سبز (20+30 نتیجه)، ثبت در defaultSourceService/defaultSearchService |
+| CP-018 | 2026-12-11 | docs/s13-acceptance | uncommitted | S13 آزمون پذیرش MVP: docs/testing/ACCEPTANCE_MVP.md؛ TEST_CMD 132+132 سبز |
 
 ---
 
@@ -102,3 +121,11 @@ PHASE 00 تا PHASE 14 — تمام شد و در `main` ادغام شد.
 2. وضعیت فعلی را همیشه در بالای فایل نگه دار.
 3. Commit hash را پس از commit واقعی پر کن.
 4. اگر کار متوقف شد، "کار در حال انجام" و "اقدام بعدی" را کامل بنویس تا ادامه کار ممکن باشد.
+
+### Checkpoint CP-019
+- تاریخ: 2026-12-11
+- شاخه: docs/s13-acceptance
+- وضعیت: uncommitted changes (بسیاری فایل‌های feature)
+- commit آخر: 896a8b6
+- تست‌ها: 132+132 سبز
+- تغییرات این دور: Technolife desktop engine → OkHttp، verifyMigrations، LogcatLogger، UA صادقانه، gradle version حذف، migration 1.sqm.

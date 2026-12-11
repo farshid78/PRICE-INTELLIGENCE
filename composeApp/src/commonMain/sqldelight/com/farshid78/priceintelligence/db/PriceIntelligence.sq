@@ -245,3 +245,17 @@ SELECT value FROM AppSetting WHERE key = ?;
 
 upsertSetting:
 INSERT OR REPLACE INTO AppSetting (key, value) VALUES (?, ?);
+countAllStores:
+SELECT COUNT(*) FROM Store;
+
+countActiveStores:
+SELECT COUNT(*) FROM Store WHERE isActive = 1;
+
+countOffers:
+SELECT COUNT(*) FROM Offer;
+
+countComparableGroups:
+SELECT COUNT(*) FROM (SELECT l.productId FROM Listing l JOIN Offer o ON o.listingId = l.id GROUP BY l.productId HAVING COUNT(DISTINCT l.storeId) >= 2);
+
+countOperationalStores:
+SELECT COUNT(DISTINCT l.storeId) FROM Listing l JOIN Offer o ON o.listingId = l.id;

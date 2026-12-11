@@ -25,7 +25,7 @@ class PriceIntelligenceTest {
         assertEquals(3, s.count)
         assertEquals(100, s.min)
         assertEquals(200, s.max)
-        assertEquals(150.0, s.average)
+        assertEquals(150L, s.average)
     }
 
     @Test
@@ -40,14 +40,14 @@ class PriceIntelligenceTest {
     @Test
     fun insufficientHistory() {
         val pts = listOf(PricePoint(100, 0), PricePoint(100, 1))
-        val a = DiscountAnalyzer.analyze(90, 120, pts, 110.0)
+        val a = DiscountAnalyzer.analyze(90, 120, pts, 110L)
         assertEquals(DiscountVerdict.INSUFFICIENT_HISTORY, a.verdict)
     }
 
     @Test
     fun realDiscount() {
         val pts = history(1000, 10)
-        val a = DiscountAnalyzer.analyze(900, 1200, pts, 1050.0)
+        val a = DiscountAnalyzer.analyze(900, 1200, pts, 1050L)
         // Either real discount or normal; check no crash and reasons present
         assertTrue(a.reasons.isNotEmpty())
     }
@@ -55,14 +55,14 @@ class PriceIntelligenceTest {
     @Test
     fun priceAnomaly() {
         val pts = history(1000, 10)
-        val a = DiscountAnalyzer.analyze(10, 1200, pts, 1050.0)
+        val a = DiscountAnalyzer.analyze(10, 1200, pts, 1050L)
         assertEquals(DiscountVerdict.PRICE_ANOMALY, a.verdict)
     }
 
     @Test
     fun aboveMarket() {
         val pts = history(1000, 10)
-        val a = DiscountAnalyzer.analyze(2000, 2200, pts, 1000.0)
+        val a = DiscountAnalyzer.analyze(2000, 2200, pts, 1000L)
         assertEquals(DiscountVerdict.ABOVE_MARKET, a.verdict)
     }
 }

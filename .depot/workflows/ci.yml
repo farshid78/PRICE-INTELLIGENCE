@@ -1,0 +1,79 @@
+# Depot CI copy of .github/workflows/ci.yml. The GitHub Actions workflow is
+# unchanged and keeps running in parallel during the migration.
+#
+# Changes made for Depot CI:
+#   - runs-on: ubuntu-latest -> depot-ubuntu-24.04-4 (Depot sandbox label, 4 vCPU / 16 GB)
+#   - the "desktop" job is not copied: Depot CI has no Windows sandboxes,
+#     so the Windows build stays on GitHub Actions only
+#   - the Android SDK step installs the command-line tools when the sandbox
+#     has no sdkmanager
+name: CI
+
+on:
+  push:
+    branches: [main, master, "feat/**", "chore/**", "quality/**", "release/**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: depot-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android build & test
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SDK packages
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ -z "$SDKMANAGER" ] && [ -d "$SDK_ROOT/cmdline-tools" ]; then
+            SDKMANAGER="$(ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | head -1)"
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            SDK_ROOT="$HOME/android-sdk"
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o /tmp/cmdline-tools.zip
+            unzip -q /tmp/cmdline-tools.zip -d "$SDK_ROOT/cmdline-tools"
+            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+            echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+            echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          fi
+          echo "Using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platforms;android-37.1" "build-tools;37.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Run tests and build
+        run: |
+          chmod +x gradlew
+          ./gradlew :composeApp:allTests :composeApp:assembleDebug --no-daemon
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-intelligence-debug-apk
+          path: composeApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+          retention-days: 14

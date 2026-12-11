@@ -52,7 +52,7 @@ kotlin {
         val desktopMain by getting {
             dependencies {
                 implementation(compose.desktop.currentOs)
-                implementation(libs.ktor.client.cio)
+                implementation(libs.ktor.client.okhttp)
                 implementation(libs.sqldelight.sqlite.driver)
             }
         }
@@ -119,6 +119,7 @@ sqldelight {
     databases {
         create("AppDatabase") {
             packageName.set("com.farshid78.priceintelligence.db")
+            verifyMigrations.set(true)
         }
     }
 }

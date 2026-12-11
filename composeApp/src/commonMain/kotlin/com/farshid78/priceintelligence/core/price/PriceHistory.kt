@@ -2,14 +2,16 @@ package com.farshid78.priceintelligence.core.price
 
 data class PricePoint(val priceMinor: Long, val observedAt: Long)
 
+// Money statistics are stored as Long in Rial (no floating point).
+// changePercent is in basis points (1 bp = 0.01%); 10000 bp = 100.00%.
 data class PriceStatistics(
     val count: Int,
     val min: Long,
     val max: Long,
-    val average: Double,
-    val median: Double,
-    val stdDev: Double,
-    val changePercent: Double,
+    val average: Long,
+    val median: Long,
+    val stdDev: Long,
+    val changePercent: Long,
     val trend: Trend,
 )
 
@@ -23,16 +25,17 @@ object PriceStatsCalculator {
         val count = prices.size
         val min = prices.first()
         val max = prices.last()
-        val avg = prices.average()
-        val median = if (count % 2 == 0) (prices[count / 2 - 1] + prices[count / 2]) / 2.0 else prices[count / 2].toDouble()
-        val variance = prices.map { (it - avg) * (it - avg) }.average()
-        val stdDev = kotlin.math.sqrt(variance)
+        val sum = prices.sum()
+        val avg = sum / count
+        val median = if (count % 2 == 0) (prices[count / 2 - 1] + prices[count / 2]) / 2 else prices[count / 2]
+        val variance = prices.map { (it - avg) * (it - avg) }.sum() / count
+        val stdDev = kotlin.math.sqrt(variance.toDouble()).toLong()
         val first = points.minByOrNull { it.observedAt }?.priceMinor ?: prices.first()
         val last = points.maxByOrNull { it.observedAt }?.priceMinor ?: prices.last()
-        val changePercent = if (first != 0L) ((last - first).toDouble() / first) * 100.0 else 0.0
+        val changePercent = if (first != 0L) ((last - first) * 10000L) / first else 0L
         val trend = when {
-            changePercent > 2.0 -> Trend.INCREASING
-            changePercent < -2.0 -> Trend.DECREASING
+            changePercent > 200L -> Trend.INCREASING
+            changePercent < -200L -> Trend.DECREASING
             else -> Trend.STABLE
         }
         return PriceStatistics(count, min, max, avg, median, stdDev, changePercent, trend)

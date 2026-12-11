@@ -126,3 +126,42 @@
 ---
 
 *آخرین به‌روزرسانی: 2026-12-10*
+
+### ED-016: منبع دوم Technolife
+- تاریخ: 2026-12-11
+- زمینه: نیاز به منبع دوم برای مقایسه بین فروشگاه‌ها.
+- تصمیم: استفاده از Technolife (Next.js, __NEXT_DATA__) با robots.txt search=yes.
+- دلیل: API رسمی ندارد؛ داده ساختاریافته در __NEXT_DATA__ قابل پارس است.
+- پیامدها: ثبت در defaultSourceService/defaultSearchService؛ اجرای واقعی از JVM به دلیل محدودیت Ktor 8192 بایت شکست خورد.
+
+### ED-017: Logger واقعی (Console)
+- تاریخ: 2026-12-11
+- زمینه: NoOpLogger ثبت گزارش را غیرفعال می‌کرد.
+- تصمیم: افزودن ConsoleLogger (println) در commonMain.
+- دلیل: ساده، بدون وابستگی جدید، روی Android به Logcat می‌رود.
+- پیامدها: NoOpLogger همچنان موجود است برای تست/خاموش کردن.
+
+### ED-018: نسخه‌ها (Gradle/Kotlin/AGP)
+- تاریخ: 2026-12-11
+- زمینه: بررسی سازگاری نسخه‌ها (قانون 6).
+- تصمیم: حفظ Gradle 9.6.0 / Kotlin 2.4.20 / AGP 9.3.1 / JDK 17.
+- دلیل: Kotlin docs تأیید می‌کند 2.4.20 با Gradle 7.6.3-9.7.0 و AGP 8.5.2-9.3.1 سازگار است؛ AGP 9.3.1 حداقل Gradle 9.5.0 می‌خواهد.
+- پیامدها: تغییر نسخه بدون مدرک انجام نمی‌شود.
+
+*آخرین به‌روزرسانی: 2026-12-11*
+
+### ED-019: (پیشنهادی، اجرا نشده) مهاجرت به ماژول جدا androidApp
+- تاریخ: 2026-12-11
+- زمینه: AGP 9 هشدار می‌دهد org.jetbrains.kotlin.multiplatform با com.android.application در یک ماژول سازگار نیست (AGP 10 حذف می‌شود). پروژه با android.builtInKotlin=false و android.newDsl=false کار می‌کند.
+- تصمیم (پیشنهادی): ایجاد ماژول جدا `androidApp` با پلاگین com.android.application؛ ماژول `composeApp` (KMP) از com.android.application به com.android.kotlin.multiplatform.library (یا حذف target اندروید) منتقل شود.
+- تغییرات لازم:
+  - settings.gradle.kts: include(":androidApp").
+  - androidApp/build.gradle.kts: apply com.android.application؛ dependency روی composeApp.
+  - composeApp: حذف androidTarget یا تغییر به library plugin؛ حذف androidMain source set? یا نگه‌داری به‌عنوان library.
+  - SQLDelight: driver android در ماژول KMP یا androidApp.
+  - CI: job android باید androidApp را build/test کند؛ desktop job بدون تغییر.
+  - تست‌ها: commonTest در KMP باقی می‌ماند؛ androidTest در androidApp.
+- ریسک‌ها: شکستن build، تغییر مسیر منابع، نیاز به تأیید مالک، کار بزرگ.
+- وضعیت: پیشنهادی — منتظر تأیید مالک.
+
+*آخرین به‌روزرسانی: 2026-12-11*

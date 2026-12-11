@@ -14,7 +14,7 @@ data class DiscountAnalysis(
     val reasons: List<String>,
     val currentPrice: Long,
     val referencePrice: Long?,
-    val marketAverage: Double?,
+    val marketAverage: Long?,
 )
 
 object DiscountAnalyzer {
@@ -25,7 +25,7 @@ object DiscountAnalyzer {
         currentPrice: Long,
         referencePrice: Long?,
         history: List<PricePoint>,
-        marketAverage: Double?,
+        marketAverage: Long?,
         now: Long = System.currentTimeMillis(),
     ): DiscountAnalysis {
         val reasons = mutableListOf<String>()
@@ -46,8 +46,8 @@ object DiscountAnalyzer {
         }
 
         // Above market
-        if (marketAverage != null && currentPrice > marketAverage * 1.15) {
-            reasons.add("Current price above market average (${"%.0f".format(marketAverage)})")
+        if (marketAverage != null && currentPrice > marketAverage * 115 / 100) {
+            reasons.add("Current price above market average ($marketAverage)")
             return DiscountAnalysis(DiscountVerdict.ABOVE_MARKET, reasons, currentPrice, referencePrice, marketAverage)
         }
 

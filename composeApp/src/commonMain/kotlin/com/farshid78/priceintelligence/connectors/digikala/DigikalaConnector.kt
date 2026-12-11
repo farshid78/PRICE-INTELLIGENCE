@@ -17,7 +17,7 @@ class DigikalaConnector(
         storeName = "Digikala",
         connectorVersion = "1.0",
         baseUrl = "https://api.digikala.com",
-        supportedFeatures = setOf("details", "price", "stock", "seller", "warranty"),
+        supportedFeatures = setOf("details", "price", "stock", "seller", "warranty", "image"),
     )
 
     override suspend fun initialize(): ConnectorResult<Unit> = Success(Unit)
@@ -25,21 +25,21 @@ class DigikalaConnector(
     override suspend fun healthCheck(): ConnectorResult<ConnectorStatus> = Success(ConnectorStatus.ACTIVE)
 
     override suspend fun searchProducts(query: String): ConnectorResult<List<SearchResult>> = try {
-        val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$query&page=1")
+        val resp = httpClient.get("https://api.digikala.com/discovery/api/v2/search?q=$query&page=1") {
+            header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
+        }
+        val status = resp.status.value
+        val contentType = resp.headers["Content-Type"] ?: ""
         val body = resp.bodyAsText()
+        if (status !in 200..299) return Failure(ConnectorError.NetworkError("http $status"))
+        if (!contentType.contains("json", ignoreCase = true) && !body.trimStart().startsWith("{")) {
+            return Failure(ConnectorError.BlockedError("non-json response (status=$status, content-type=$contentType)"))
+        }
         val root = Json.parseToJsonElement(body).jsonObject
         val listing = root["data"]?.jsonObject?.get("widgets")?.jsonArray
             ?.firstOrNull { it.jsonObject["type"]?.jsonPrimitive?.content == "vertical_product_listing" }
             ?.jsonObject?.get("data")?.jsonObject?.get("widgets")?.jsonArray
-        val results = listing?.mapNotNull { w ->
-            val p = w.jsonObject["data"]?.jsonObject ?: return@mapNotNull null
-            val id = p["id"]?.jsonPrimitive?.long ?: return@mapNotNull null
-            val title = p["title_fa"]?.jsonPrimitive?.content ?: return@mapNotNull null
-            val uri = p["url"]?.jsonObject?.get("uri")?.jsonPrimitive?.content ?: ""
-            val url = "https://www.digikala.com$uri"
-            val price = p["default_variant"]?.jsonObject?.get("price")?.jsonObject?.get("selling_price")?.jsonPrimitive?.long
-            SearchResult(title = title, url = url, priceMinor = price, currency = "IRR", thumbnailUrl = null)
-        } ?: emptyList()
+        val results = parseSearchResponse(body)
         Success(results)
     } catch (e: Exception) {
         Failure(ConnectorError.NetworkError(e.message ?: "network error", e))
@@ -49,8 +49,16 @@ class DigikalaConnector(
         val id = url.substringAfterLast("/").filter { it.isDigit() }
         if (id.isBlank()) return Failure(ConnectorError.NotFoundError("invalid product url"))
         return try {
-            val resp = httpClient.get("https://api.digikala.com/v2/product/$id/")
+            val resp = httpClient.get("https://api.digikala.com/v2/product/$id/") {
+                header("User-Agent", "PriceIntelligence/0.1 (Kotlin Multiplatform)")
+            }
+            val status = resp.status.value
+            val contentType = resp.headers["Content-Type"] ?: ""
             val body = resp.bodyAsText()
+            if (status !in 200..299) return Failure(ConnectorError.BlockedError("http $status (anti-bot or not available)"))
+            if (!contentType.contains("json", ignoreCase = true) && !body.trimStart().startsWith("{")) {
+                return Failure(ConnectorError.BlockedError("non-json response (status=$status, content-type=$contentType)"))
+            }
             val details = parseResponse(body)
             if (details != null) Success(details) else Failure(ConnectorError.ParseError("empty response"))
         } catch (e: Exception) {
@@ -93,6 +101,26 @@ class DigikalaConnector(
         details.title.isNotBlank() && details.url.isNotBlank()
 
     override fun getSourceMetadata(): SourceMetadata = metadata
+
+    fun parseSearchResponse(json: String): List<SearchResult> {
+        return try {
+            val root = Json.parseToJsonElement(json).jsonObject
+            val listing = root["data"]?.jsonObject?.get("widgets")?.jsonArray
+                ?.firstOrNull { it.jsonObject["type"]?.jsonPrimitive?.content == "vertical_product_listing" }
+                ?.jsonObject?.get("data")?.jsonObject?.get("widgets")?.jsonArray
+            listing?.mapNotNull { w ->
+                val p = w.jsonObject["data"]?.jsonObject ?: return@mapNotNull null
+                val id = p["id"]?.jsonPrimitive?.long ?: return@mapNotNull null
+                val title = p["title_fa"]?.jsonPrimitive?.content ?: return@mapNotNull null
+                val uri = p["url"]?.jsonObject?.get("uri")?.jsonPrimitive?.content ?: ""
+                val url = "https://www.digikala.com$uri"
+                val price = p["default_variant"]?.jsonObject?.get("price")?.jsonObject?.get("selling_price")?.jsonPrimitive?.long
+                SearchResult(title = title, url = url, priceMinor = price, currency = "IRR", thumbnailUrl = null)
+            } ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
 
     fun parseResponse(json: String): ProductDetails? {
         return try {

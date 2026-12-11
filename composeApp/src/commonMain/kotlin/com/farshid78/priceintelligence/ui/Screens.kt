@@ -35,78 +35,7 @@ val LocalProductRepository = compositionLocalOf<ProductRepository> { error("Prod
 val LocalDatabase = compositionLocalOf<AppDatabaseWrapper> { error("Database not provided") }
 val LocalSearchService = compositionLocalOf<DigikalaSearchService> { error("SearchService not provided") }
 
-@Composable
-fun DashboardScreen() {
-    val db = LocalDatabase.current
-    val products = remember { db.database.priceIntelligenceQueries.selectAllProducts().executeAsList() }
-    val watchlist = remember { db.database.priceIntelligenceQueries.selectAllWatchlist().executeAsList() }
-    val alerts = remember { db.database.priceIntelligenceQueries.selectAlertRules().executeAsList() }
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Price Intelligence", style = MaterialTheme.typography.titleLarge)
-        Text("پلتفرم مقایسه قیمت", style = MaterialTheme.typography.bodyLarge)
-        Text("پلتفرم: ${platformName()}", style = MaterialTheme.typography.labelMedium)
-        Text("محصولات: ${products.size}", style = MaterialTheme.typography.bodyLarge)
-        Text("فهرست پایش: ${watchlist.size}", style = MaterialTheme.typography.bodyLarge)
-        Text("هشدارها: ${alerts.size}", style = MaterialTheme.typography.bodyLarge)
-    }
-}
 
-@Composable
-fun SearchScreen(onSearch: (String) -> Unit = {}) {
-    var query by remember { mutableStateOf("") }
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("جستجو", style = MaterialTheme.typography.titleLarge)
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            label = { Text("نام کالا، برند، مدل…") },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Button(onClick = { onSearch(query) }) { Text("جستجو") }
-    }
-}
-
-@Composable
-fun SearchResultsScreen(query: String = "") {
-    val service = LocalSearchService.current
-    val repository = LocalProductRepository.current
-    val db = LocalDatabase.current
-    var results by remember { mutableStateOf(emptyList<com.farshid78.priceintelligence.core.search.StoredSearchResult>()) }
-    var loading by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf("") }
-    LaunchedEffect(query) {
-        if (query.isBlank()) return@LaunchedEffect
-        loading = true
-        message = ""
-        try {
-            results = service.searchAndStore(query)
-            if (results.isEmpty()) message = "نتیجه‌ای یافت نشد"
-        } catch (e: Exception) {
-            message = e.message ?: "خطا"
-        } finally {
-            loading = false
-        }
-    }
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("نتایج: $query", style = MaterialTheme.typography.titleLarge)
-        if (loading) Text("در حال جستجو...")
-        if (message.isNotBlank()) EmptyState(message)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(results) { r ->
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(r.product.canonicalName, style = MaterialTheme.typography.bodyLarge)
-                    Text("قیمت: ${r.priceMinor}", style = MaterialTheme.typography.bodyMedium)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { openUrl(r.url) }) { Text("باز کردن لینک خرید") }
-                        Button(onClick = {
-                            db.database.priceIntelligenceQueries.insertWatchlist(productId = r.product.id, createdAt = 0)
-                        }) { Text("افزودن به پایش") }
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable
 fun CategoriesScreen() {
@@ -275,21 +204,6 @@ fun SmartCartScreen() {
     }
 }
 
-@Composable
-fun SettingsScreen() {
-    val db = LocalDatabase.current
-    val q = db.database.priceIntelligenceQueries
-    var theme by remember { mutableStateOf(q.getSetting("theme").executeAsOneOrNull() ?: "system") }
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("تنظیمات", style = MaterialTheme.typography.titleLarge)
-        Text("پوسته: $theme", style = MaterialTheme.typography.bodyLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { theme = "system"; q.upsertSetting("theme", theme) }) { Text("سیستم") }
-            Button(onClick = { theme = "light"; q.upsertSetting("theme", theme) }) { Text("روشن") }
-            Button(onClick = { theme = "dark"; q.upsertSetting("theme", theme) }) { Text("تاریک") }
-        }
-    }
-}
 
 @Composable
 fun BackupRestoreScreen() {

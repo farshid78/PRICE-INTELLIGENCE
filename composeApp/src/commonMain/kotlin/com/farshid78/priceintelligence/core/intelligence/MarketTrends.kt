@@ -8,6 +8,6 @@ data class TrendSummary(val label: String, val changePercent: Double, val trend:
 object MarketTrends {
     fun analyze(label: String, points: List<PricePoint>): TrendSummary? {
         val stats = PriceStatsCalculator.calculate(points) ?: return null
-        return TrendSummary(label, stats.changePercent, stats.trend)
+        return TrendSummary(label, stats.changePercent / 100.0, stats.trend)
     }
 }
